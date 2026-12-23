@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alex Bosenbecker · Portfólio</title>
-<meta name="description" content="Portfólio de Alex Bosenbecker de Pinho, analista de dados e BI: quatro projetos em Power BI com pergunta de negócio, números e recomendação.">
+<meta name="description" content="Portfólio de Alex Bosenbecker de Pinho, analista de dados e BI: projetos em Power BI, SQL e n8n com pergunta de negócio, números e recomendação.">
 <meta property="og:type" content="website"><meta property="og:title" content="Alex Bosenbecker · Portfólio de dados e BI">
-<meta property="og:description" content="Quatro projetos em Power BI: a pergunta de negócio, os números e o que eu recomendo.">
+<meta property="og:description" content="Projetos em Power BI, SQL e n8n: a pergunta de negócio, os números e o que eu recomendo.">
 <meta property="og:url" content="https://bosenbeckerdepinhoalex-ux.github.io/portfolio/"><meta property="og:image" content="https://bosenbeckerdepinhoalex-ux.github.io/portfolio/monitor-1.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <style>
@@ -52,17 +52,19 @@ a{color:var(--link)}:focus-visible{outline:3px solid var(--hit);outline-offset:3
 
 <style>
 .idx{padding-block:0;border-bottom:1px solid var(--line)}
-.idx .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.idx a{padding:24px 18px 24px 0;text-decoration:none;color:var(--ink);line-height:1.3}
+.idx .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:12px}
+.idx a{padding:16px 18px 16px 0;text-decoration:none;color:var(--ink);line-height:1.3}
 .idx b{display:block;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;color:var(--link)}
 .idx span{font-size:15px;color:var(--soft)}
 @media(max-width:760px){.idx .in{grid-template-columns:repeat(2,minmax(0,1fr))}.idx a{padding-block:16px}}
 </style>
 <nav class="idx band" id="projetos" aria-label="Projetos"><div class="in">
   <a href="#monitor"><b>3 de 4</b><span>testes em vermelho no Monitor Fiscal e Monetário</span></a>
+  <a href="#entregas"><b>72%</b><span>dos atrasos de entrega saíram do vendedor no prazo</span></a>
   <a href="#faturamento"><b>70%</b><span>da falta de meta em 4 de 8 vendedores</span></a>
   <a href="#dre"><b>+7,9%</b><span>de resultado sobre o previsto no DRE</span></a>
   <a href="#crm"><b>44,5%</b><span>das perdas do funil vieram de leads sem perfil ou sem orçamento</span></a>
+  <a href="#alerta"><b>8h</b><span>em dias úteis, a automação confere IPCA, Selic e dólar</span></a>
 </div></nav>
 
 <style>
@@ -111,6 +113,54 @@ a{color:var(--link)}:focus-visible{outline:3px solid var(--hit);outline-offset:3
   </div>
   <p class="obs">Dados até setembro de 2026.</p>
   <a class="btn" href="https://app.powerbi.com/view?r=eyJrIjoiYmM1Mzk5MWQtNzQ5Ni00ZGRkLTkzZGItN2Q1NGJmYjM5MjcwIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9">Abrir painel interativo</a>
+</div></section>
+
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.pane{border:1px solid var(--line);border-radius:10px;padding:22px}
+.pane h3{font-size:18px;margin-bottom:16px}
+.pane pre{margin:0;overflow-x:auto;font:13.5px/1.6 ui-monospace,Consolas,monospace}
+.bars{display:flex;align-items:flex-end;gap:4px;height:250px}
+.bars .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:12px;color:var(--soft)}
+.bars b,.bars span{white-space:nowrap}.bars span{height:20px}
+.bars i{display:block;width:100%;background:var(--line);border-radius:3px 3px 0 0}.bars .hot i{background:var(--hit)}.bars .hot b{color:var(--hit)}
+.flow{list-style:none;margin:0;padding:0}
+.flow li{padding:11px 0;border-top:1px solid var(--line);line-height:1.35}.flow li:first-child{border-top:0;padding-top:0}
+.flow span{display:block;font-size:15px;color:var(--soft)}
+@media(max-width:760px){.bars .fev b{visibility:hidden}.duo{grid-template-columns:minmax(0,1fr)}.idx .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="proj band" id="entregas"><div class="in">
+  <div class="top"><div><div class="name">Entregas atrasadas, em SQL</div><h2>O atraso é culpa do vendedor ou do transporte?</h2></div>
+  <p>Análise de 96.469 pedidos entregues da Olist, marketplace brasileiro, de 2016 a 2018. Todo o caminho, da carga ao resultado, foi feito em SQL.</p></div>
+  <div class="duo">
+    <div class="pane"><h3>Pedidos entregues com atraso, por mês de compra</h3><div class="bars" role="img" aria-label="Taxa de atraso por mês de janeiro de 2017 a agosto de 2018. Picos em novembro de 2017 (12,4%), fevereiro (14,1%) e março de 2018 (19,0%)."><div class="c"><b></b><i style="height:29px"></i><span>jan/17</span></div><div class="c"><b></b><i style="height:30px"></i><span></span></div><div class="c"><b></b><i style="height:46px"></i><span></span></div><div class="c"><b></b><i style="height:66px"></i><span></span></div><div class="c"><b></b><i style="height:30px"></i><span></span></div><div class="c"><b></b><i style="height:30px"></i><span></span></div><div class="c"><b></b><i style="height:28px"></i><span></span></div><div class="c"><b></b><i style="height:29px"></i><span></span></div><div class="c"><b></b><i style="height:44px"></i><span></span></div><div class="c"><b></b><i style="height:42px"></i><span></span></div><div class="c hot"><b>12,4%</b><i style="height:124px"></i><span>nov/17</span></div><div class="c"><b></b><i style="height:75px"></i><span></span></div><div class="c"><b></b><i style="height:57px"></i><span></span></div><div class="c hot fev"><b>14,1%</b><i style="height:141px"></i><span></span></div><div class="c hot"><b>19,0%</b><i style="height:190px"></i><span>mar/18</span></div><div class="c"><b></b><i style="height:45px"></i><span></span></div><div class="c"><b></b><i style="height:66px"></i><span></span></div><div class="c"><b></b><i style="height:12px"></i><span></span></div><div class="c"><b></b><i style="height:34px"></i><span></span></div><div class="c"><b></b><i style="height:62px"></i><span></span></div></div></div>
+    <div class="pane"><h3>A consulta que responde à pergunta</h3><pre tabindex="0">SELECT
+  postou_tarde,
+  COUNT(*) FILTER (WHERE atrasou) AS atrasos,
+  ROUND(100.0
+    * COUNT(*) FILTER (WHERE atrasou)
+    / SUM(COUNT(*) FILTER (WHERE atrasou))
+        OVER (), 1) AS pct_dos_atrasos
+FROM olist.vw_entregas
+GROUP BY postou_tarde;
+
+ postou_tarde | atrasos | pct_dos_atrasos
+--------------+---------+----------------
+ não          |   4.719 |            72,2
+ sim          |   1.814 |            27,8</pre></div>
+  </div>
+  <dl class="kpi">
+    <div><dt>dos pedidos chegaram depois do prazo</dt><dd>6,8%</dd></div>
+    <div><dt>dos atrasos: vendedor postou no prazo</dt><dd class="bad">72,2%</dd></div>
+    <div><dt>dos atrasos no Rio, com 12,8% dos pedidos</dt><dd class="bad">22,9%</dd></div>
+    <div><dt>de nota média com mais de 7 dias de atraso, contra 4,29 no prazo</dt><dd class="bad">1,70</dd></div>
+  </dl>
+  <div class="read">
+    <div><h3>O que os dados mostram</h3><p>A maior parte do atraso surge depois da postagem. Três meses concentram 48% dos casos. Quando o vendedor posta tarde, porém, o risco sobe de 5,4% para 20,8%.</p></div>
+    <div><h3>O que eu recomendo</h3><p>Rever transporte e prazo prometido no Rio de Janeiro e cobrar postagem de 69 vendedores, 2,3% do total, que somam metade dos atrasos após postagem tardia.</p></div>
+    <div><h3>Como foi feito</h3><p>PostgreSQL, com CTEs, funções de janela e checagem de duplicidade e de datas antes da análise. Dados públicos da Olist.</p></div>
+  </div>
+  <a class="btn" href="https://github.com/bosenbeckerdepinhoalex-ux/portfolio/tree/main/sql-entregas">Ver as consultas no GitHub</a>
 </div></section>
 
 <section class="proj band" id="faturamento"><div class="in">
@@ -168,6 +218,33 @@ a{color:var(--link)}:focus-visible{outline:3px solid var(--hit);outline-offset:3
     <div><h3>O que eu recomendo</h3><p>Validar perfil e orçamento já na pré-venda e tornar o canal de origem obrigatório: 103 oportunidades (16%) estão sem essa informação.</p></div>
     <div><h3>Como foi feito</h3><p>Dados do Bitrix24 extraídos por API e analisados com medidas DAX no Power BI.</p></div>
   </div>
+</div></section>
+
+<section class="proj band" id="alerta"><div class="in">
+  <div class="top"><div><div class="name">Alerta econômico, em n8n</div><h2>Como saber que o cenário mudou sem abrir o painel todo dia?</h2></div>
+  <p>Automação que consulta o Banco Central em dias úteis e só manda e-mail quando IPCA, Selic ou dólar passam de um limite definido.</p></div>
+  <div class="gal"><figure><img src="n8n-1.jpg" loading="lazy" alt="Fluxo no n8n: agenda, lista de séries, API do Banco Central, regras, decisão, e-mail e registro do estado"><figcaption>O fluxo no editor do n8n. Para usar, basta conectar uma conta de Gmail no nó de e-mail.</figcaption></figure></div>
+  <div class="duo" style="margin-top:28px">
+    <div class="pane"><h3>Quando ele avisa</h3><ol class="flow">
+      <li><b>IPCA em 12 meses</b><span>Dado novo acima do teto de 4,50%</span></li>
+      <li><b>Meta da Selic</b><span>Qualquer mudança</span></li>
+      <li><b>Dólar</b><span>Variação de 2% ou mais desde a última execução</span></li>
+      <li><b>Falha na coleta</b><span>Algum indicador ficou sem resposta</span></li></ol></div>
+    <div class="pane"><h3>Exemplo de mensagem, com dados de 23/12/2026</h3><pre tabindex="0">ALERTAS
+IPCA em 12 meses: 4,82%,
+acima do teto de 4,50%
+
+VALORES ATUAIS
+IPCA em 12 meses: 4,82%
+Meta da Selic: 13,75%
+Dólar (venda): R$ 5,6568</pre></div>
+  </div>
+  <div class="read" style="margin-top:32px">
+    <div><h3>O problema escondido</h3><p>A série da Selic vem com datas futuras, até a próxima reunião do Copom. Comparar os dois últimos pontos nunca mostraria uma mudança.</p></div>
+    <div><h3>Como resolvi</h3><p>O fluxo guarda o último valor visto e compara com ele. Se a coleta falhar, também avisa, para o silêncio não parecer normalidade.</p></div>
+    <div><h3>Como foi feito</h3><p>n8n, com a API pública do Banco Central e regras em JavaScript. O arquivo do fluxo está no GitHub.</p></div>
+  </div>
+  <a class="btn" href="https://github.com/bosenbeckerdepinhoalex-ux/portfolio/tree/main/n8n-alerta-economico">Ver o fluxo no GitHub</a>
 </div></section>
 </main>
 
