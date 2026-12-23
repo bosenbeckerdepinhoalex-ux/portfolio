@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alex Bosenbecker · Portfólio</title>
-<meta name="description" content="Portfólio de Alex Bosenbecker de Pinho, analista de dados e BI: projetos em Power BI, SQL e n8n com pergunta de negócio, números e recomendação.">
+<meta name="description" content="Portfólio de Alex Bosenbecker de Pinho, analista de dados e BI: projetos em Power BI, SQL, n8n e Python com pergunta de negócio, números e recomendação.">
 <meta property="og:type" content="website"><meta property="og:title" content="Alex Bosenbecker · Portfólio de dados e BI">
-<meta property="og:description" content="Projetos em Power BI, SQL e n8n: a pergunta de negócio, os números e o que eu recomendo.">
+<meta property="og:description" content="Projetos em Power BI, SQL, n8n e Python: a pergunta de negócio, os números e o que eu recomendo.">
 <meta property="og:url" content="https://bosenbeckerdepinhoalex-ux.github.io/portfolio/"><meta property="og:image" content="https://bosenbeckerdepinhoalex-ux.github.io/portfolio/monitor-1.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <style>
@@ -51,23 +51,6 @@ a{color:var(--link)}:focus-visible{outline:3px solid var(--hit);outline-offset:3
 </div></header>
 
 <style>
-.idx{padding-block:0;border-bottom:1px solid var(--line)}
-.idx .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:12px}
-.idx a{padding:16px 18px 16px 0;text-decoration:none;color:var(--ink);line-height:1.3}
-.idx b{display:block;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;color:var(--link)}
-.idx span{font-size:15px;color:var(--soft)}
-@media(max-width:760px){.idx .in{grid-template-columns:repeat(2,minmax(0,1fr))}.idx a{padding-block:16px}}
-</style>
-<nav class="idx band" id="projetos" aria-label="Projetos"><div class="in">
-  <a href="#monitor"><b>3 de 4</b><span>testes em vermelho no Monitor Fiscal e Monetário</span></a>
-  <a href="#entregas"><b>72%</b><span>dos atrasos de entrega saíram do vendedor no prazo</span></a>
-  <a href="#faturamento"><b>70%</b><span>da falta de meta em 4 de 8 vendedores</span></a>
-  <a href="#dre"><b>+7,9%</b><span>de resultado sobre o previsto no DRE</span></a>
-  <a href="#crm"><b>44,5%</b><span>das perdas do funil vieram de leads sem perfil ou sem orçamento</span></a>
-  <a href="#alerta"><b>8h</b><span>em dias úteis, a automação confere IPCA, Selic e dólar</span></a>
-</div></nav>
-
-<style>
 .proj{border-bottom:1px solid var(--line)}
 .proj .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:28px}
 .proj .name{font-weight:600;color:var(--link);margin-bottom:10px}
@@ -89,9 +72,48 @@ a{color:var(--link)}:focus-visible{outline:3px solid var(--hit);outline-offset:3
 .proj .btn{margin-top:28px}
 @media(max-width:760px){.proj .top,.read{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.pane{border:1px solid var(--line);border-radius:10px;padding:22px}
+.pane h3{font-size:18px;margin-bottom:16px}
+.pane pre{margin:0;overflow-x:auto;font:13.5px/1.6 ui-monospace,Consolas,monospace}
+.bars{display:flex;align-items:flex-end;gap:4px;height:250px}
+.bars .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:12px;color:var(--soft)}
+.bars b,.bars span{white-space:nowrap}.bars span{height:20px}
+.bars i{display:block;width:100%;background:var(--line);border-radius:3px 3px 0 0}.bars .hot i{background:var(--hit)}.bars .hot b{color:var(--hit)}
+.flow{list-style:none;margin:0;padding:0}
+.flow li{padding:11px 0;border-top:1px solid var(--line);line-height:1.35}.flow li:first-child{border-top:0;padding-top:0}
+.flow span{display:block;font-size:15px;color:var(--soft)}
+@media(max-width:760px){.bars .fev b{visibility:hidden}.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+html{scroll-padding-top:59px}
+.menu{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:0}
+.menu .in{display:flex;gap:4px;overflow-x:auto}
+.menu a{flex:none;padding:15px 16px;font-weight:600;text-decoration:none;color:var(--soft);border-bottom:3px solid transparent}
+.menu a:first-child{margin-left:-16px}.menu a:hover{color:var(--link)}.menu a.on{color:var(--link);border-color:var(--link)}
+.map .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.map.band{padding-block:44px}
+.map h2{font-size:26px}.map h2 a{text-decoration:none}.map p{font-size:15px;color:var(--soft);margin:8px 0 14px}
+.map>div>div{border-top:3px solid var(--blue);padding-top:16px}
+.map ul{list-style:none;margin:0;padding:0}.map li a{display:block;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px;line-height:1.3}.map li a:hover{color:var(--link)}
+.head{background:var(--blue);color:#fff}.head.band{padding-block:clamp(30px,4vw,48px)}
+.head .in{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px}.head h2{font-size:clamp(34px,5vw,52px)}.head p{font-size:18px}
+.proj .top h3{font-size:clamp(30px,4vw,44px);margin:0}.read h4,.pane h4{line-height:1.15;margin:0 0 8px;font-size:20px;letter-spacing:-.02em}.pane h4{font-size:18px;margin-bottom:16px}
+.rol{overflow-x:auto}.ret{border-collapse:separate;border-spacing:3px;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}.ret th{font-weight:600;text-align:left;padding:5px 6px;white-space:nowrap}.ret td{padding:5px 8px;text-align:right;border-radius:4px;white-space:nowrap}.ret thead th:not(:first-child){text-align:right;color:var(--soft)}
+.gal .wide img[src$=".png"]{background:#fff;border:1px solid var(--line)}.gal .wide figcaption{position:sticky;left:0;max-width:min(100%,88vw)}
+@media(max-width:900px){.map .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.gal .wide{flex-basis:860px}.menu a{padding-inline:12px}.menu a:first-child{margin-left:-12px}}
+@media(max-width:480px){.map .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav class="menu band" aria-label="Seções"><div class="in"><a href="#powerbi">Power BI</a><a href="#sql">SQL</a><a href="#n8n">n8n</a><a href="#python">Python</a><a href="#sobre">Experiência</a></div></nav>
+<section class="map band" id="projetos" aria-label="Projetos por ferramenta"><div class="in"><div><h2><a href="#powerbi">Power BI</a></h2><p>Painéis interativos para economia, vendas e finanças.</p><ul><li><a href="#monitor">Monitor Fiscal e Monetário</a></li><li><a href="#faturamento">Faturamento e Metas</a></li><li><a href="#crm">Performance Comercial</a></li><li><a href="#dre">DRE: previsto e realizado</a></li></ul></div><div><h2><a href="#sql">SQL</a></h2><p>Perguntas de negócio respondidas direto no banco de dados.</p><ul><li><a href="#entregas">Entregas atrasadas</a></li><li><a href="#clientes">Retenção de clientes</a></li></ul></div><div><h2><a href="#n8n">n8n</a></h2><p>Automações que buscam o dado, decidem e avisam.</p><ul><li><a href="#alerta">Alerta econômico</a></li><li><a href="#lead">Lead qualificado no HubSpot</a></li></ul></div><div><h2><a href="#python">Python</a></h2><p>Machine learning e análise de séries econômicas.</p><ul><li><a href="#previsao">Machine learning: risco de atraso</a></li><li><a href="#focus">Focus e inflação</a></li></ul></div></div></section>
+
 <main>
+<section class="area" id="powerbi" aria-label="Power BI">
+<div class="head band"><div class="in"><h2>Power BI</h2><p>Painéis interativos para economia, vendas e finanças.</p></div></div>
 <section class="proj band" id="monitor"><div class="in">
-  <div class="top"><div><div class="name">Monitor Fiscal e Monetário</div><h2>Os juros altos ainda conseguem segurar a inflação?</h2></div>
+  <div class="top"><div><div class="name">Monitor Fiscal e Monetário</div><h3>Os juros altos ainda conseguem segurar a inflação?</h3></div>
   <p>Um raio-x da economia brasileira de 2007 a 2026. O painel transforma a disputa entre juros e contas públicas em quatro testes com resultado claro.</p></div>
   <div class="gal" tabindex="0" aria-label="Telas do Monitor Fiscal e Monetário">
     <figure><img src="monitor-1.jpg" width="1456" height="806" alt="Placar com quatro testes e gráfico de juro real, inflação e meta"><figcaption>Placar: os quatro testes e o veredito</figcaption></figure>
@@ -107,34 +129,80 @@ a{color:var(--link)}:focus-visible{outline:3px solid var(--hit);outline-offset:3
     <div><dt>do PIB gastos com juros em 12 meses</dt><dd>8,99%</dd></div>
   </dl>
   <div class="read">
-    <div><h3>O que os dados mostram</h3><p>Mesmo com juro real perto de 9%, a inflação segue acima do teto e a dívida cresce. Três dos quatro testes estão em vermelho.</p></div>
-    <div><h3>Cuidado na leitura</h3><p>Os indicadores mostram relação, não causa. Câmbio e commodities também movem a inflação, por isso têm espaço próprio no painel.</p></div>
-    <div><h3>Como foi feito</h3><p>Power BI, com séries do Banco Central, do IBGE e do Tesouro lidas por API e medidas em DAX. Quatro páginas.</p></div>
+    <div><h4>O que os dados mostram</h4><p>Mesmo com juro real perto de 9%, a inflação segue acima do teto e a dívida cresce. Três dos quatro testes estão em vermelho.</p></div>
+    <div><h4>Cuidado na leitura</h4><p>Os indicadores mostram relação, não causa. Câmbio e commodities também movem a inflação, por isso têm espaço próprio no painel.</p></div>
+    <div><h4>Como foi feito</h4><p>Power BI, com séries do Banco Central, do IBGE e do Tesouro lidas por API e medidas em DAX. Quatro páginas.</p></div>
   </div>
   <p class="obs">Dados até setembro de 2026.</p>
   <a class="btn" href="https://app.powerbi.com/view?r=eyJrIjoiYmM1Mzk5MWQtNzQ5Ni00ZGRkLTkzZGItN2Q1NGJmYjM5MjcwIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9">Abrir painel interativo</a>
 </div></section>
 
-<style>
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.pane{border:1px solid var(--line);border-radius:10px;padding:22px}
-.pane h3{font-size:18px;margin-bottom:16px}
-.pane pre{margin:0;overflow-x:auto;font:13.5px/1.6 ui-monospace,Consolas,monospace}
-.bars{display:flex;align-items:flex-end;gap:4px;height:250px}
-.bars .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:12px;color:var(--soft)}
-.bars b,.bars span{white-space:nowrap}.bars span{height:20px}
-.bars i{display:block;width:100%;background:var(--line);border-radius:3px 3px 0 0}.bars .hot i{background:var(--hit)}.bars .hot b{color:var(--hit)}
-.flow{list-style:none;margin:0;padding:0}
-.flow li{padding:11px 0;border-top:1px solid var(--line);line-height:1.35}.flow li:first-child{border-top:0;padding-top:0}
-.flow span{display:block;font-size:15px;color:var(--soft)}
-@media(max-width:760px){.bars .fev b{visibility:hidden}.duo{grid-template-columns:minmax(0,1fr)}.idx .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
+<section class="proj band" id="faturamento"><div class="in">
+  <div class="top"><div><div class="name">Faturamento e Metas</div><h3>Quem vende mais é quem mais cumpre a meta?</h3></div>
+  <p>Vendas de celulares, de janeiro de 2018 a setembro de 2023, com faturamento, metas e desempenho de cada vendedor.</p></div>
+  <div class="gal" tabindex="0" aria-label="Telas de Faturamento e Metas">
+    <figure><img src="faturamento-1.jpg" width="1456" height="806" alt="Visão geral do faturamento, metas e marcas"><figcaption>Visão geral: faturamento, meta e marcas</figcaption></figure>
+    <figure><img src="faturamento-2.jpg" width="1456" height="806" loading="lazy" alt="Ranking de vendedores e atingimento de meta"><figcaption>Vendedores: ranking e atingimento da meta</figcaption></figure>
+  </div>
+  <div class="nav"><button type="button" data-d="-1">Anterior</button><button type="button" data-d="1">Próxima tela</button></div>
+  <dl class="kpi">
+    <div><dt>de faturamento no período</dt><dd>R$ 57,96 mi</dd></div>
+    <div><dt>da meta atingida</dt><dd class="bad">88,8%</dd></div>
+    <div><dt>que faltaram para a meta</dt><dd class="bad">R$ 7,3 mi</dd></div>
+    <div><dt>de ticket médio por pedido</dt><dd>R$ 4.202</dd></div>
+  </dl>
+  <div class="read">
+    <div><h4>O que os dados mostram</h4><p>Não. Diana é a 2ª em faturamento, mas só a 5ª em atingimento (88,1%). Nenhum dos oito vendedores bateu a meta no período.</p></div>
+    <div><h4>O que eu recomendo</h4><p>Acompanhar o atingimento junto com o ranking de vendas e começar por Diana, Beatriz, Leonardo e Maristela, que somam 70% do valor que faltou.</p></div>
+    <div><h4>Como foi feito</h4><p>Modelo estrela no Power BI, com tabelas de vendas e de metas ligadas às mesmas dimensões. Medidas DAX para meta e comparação entre períodos.</p></div>
+  </div>
+  <a class="btn" href="https://app.powerbi.com/view?r=eyJrIjoiZDhiYjc0MWMtYjhlNy00NDljLThjYTYtN2E2MzRiMDNjMmEzIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9">Abrir painel interativo</a>
+</div></section>
+
+<section class="proj band" id="crm"><div class="in">
+  <div class="top"><div><div class="name">Performance Comercial</div><h3>Por que o funil perde mais do que vende?</h3></div>
+  <p>Análise de 639 oportunidades de um CRM Bitrix24, feita em um desafio da Xperiun: conversão, canais e motivos de perda.</p></div>
+  <div class="gal"><figure><img src="crm-1.jpg" width="1456" height="506" loading="lazy" alt="Indicadores do funil, motivos de descarte e canais"><figcaption>Indicadores do funil, motivos de perda e canais. A tabela por vendedor foi omitida para não expor nomes.</figcaption></figure></div>
+  <dl class="kpi">
+    <div><dt>de conversão: 79 vendas em 639 oportunidades</dt><dd>12,4%</dd></div>
+    <div><dt>vendidos</dt><dd>R$ 41,4 mi</dd></div>
+    <div><dt>perdidos em 384 oportunidades</dt><dd class="bad">R$ 75,0 mi</dd></div>
+    <div><dt>das perdas por falta de perfil ou de orçamento</dt><dd class="bad">44,5%</dd></div>
+  </dl>
+  <div class="read">
+    <div><h4>O que os dados mostram</h4><p>171 das 384 perdas eram clientes sem perfil ou sem orçamento, algo que a qualificação pode identificar mais cedo.</p></div>
+    <div><h4>O que eu recomendo</h4><p>Validar perfil e orçamento já na pré-venda e tornar o canal de origem obrigatório: 103 oportunidades (16%) estão sem essa informação.</p></div>
+    <div><h4>Como foi feito</h4><p>Dados do Bitrix24 extraídos por API e analisados com medidas DAX no Power BI.</p></div>
+  </div>
+</div></section>
+
+<section class="proj band" id="dre"><div class="in">
+  <div class="top"><div><div class="name">DRE: previsto e realizado</div><h3>O ano fechou acima do previsto. Dá para confiar no orçamento?</h3></div>
+  <p>Demonstrativo de resultado de 2021, conta a conta e mês a mês, para uma empresa de pedras lapidadas.</p></div>
+  <div class="gal"><figure><img src="dre-1.jpg" width="1456" height="806" loading="lazy" alt="Resumo do DRE com diferença mensal entre previsto e realizado"><figcaption>Resumo mensal: diferença entre previsto e realizado</figcaption></figure></div>
+  <dl class="kpi">
+    <div><dt>de resultado realizado</dt><dd>R$ 1,13 mi</dd></div>
+    <div><dt>acima do previsto</dt><dd>+7,9%</dd></div>
+    <div><dt>meses abaixo do previsto</dt><dd class="bad">5 de 12</dd></div>
+    <div><dt>em “Outras despesas”, a maior linha de gasto</dt><dd class="bad">R$ 1,55 mi</dd></div>
+  </dl>
+  <div class="read">
+    <div><h4>O que os dados mostram</h4><p>O saldo positivo do ano esconde erros grandes: julho ficou R$ 46 mil abaixo do previsto e agosto, R$ 53 mil acima.</p></div>
+    <div><h4>O que eu recomendo</h4><p>Abrir a conta “Outras despesas” antes de cortar gastos. Ela supera a de salários em 72% e não diz para onde o dinheiro foi.</p></div>
+    <div><h4>Como foi feito</h4><p>Power BI, com uma matriz que segue a estrutura do DRE, da receita ao resultado, e previsto e realizado lado a lado.</p></div>
+  </div>
+  <a class="btn" href="https://app.powerbi.com/view?r=eyJrIjoiNTI1ZjhkM2ItMWYwOC00MDZhLThlMTMtN2UwZWRiNWIxNDNiIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9">Abrir painel interativo</a>
+</div></section>
+</section>
+
+<section class="area" id="sql" aria-label="SQL">
+<div class="head band"><div class="in"><h2>SQL</h2><p>Perguntas de negócio respondidas direto no banco de dados.</p></div></div>
 <section class="proj band" id="entregas"><div class="in">
-  <div class="top"><div><div class="name">Entregas atrasadas, em SQL</div><h2>O atraso é culpa do vendedor ou do transporte?</h2></div>
+  <div class="top"><div><div class="name">Entregas atrasadas</div><h3>O atraso é culpa do vendedor ou do transporte?</h3></div>
   <p>Análise de 96.469 pedidos entregues da Olist, marketplace brasileiro, de 2016 a 2018. Todo o caminho, da carga ao resultado, foi feito em SQL.</p></div>
   <div class="duo">
-    <div class="pane"><h3>Pedidos entregues com atraso, por mês de compra</h3><div class="bars" role="img" aria-label="Taxa de atraso por mês de janeiro de 2017 a agosto de 2018. Picos em novembro de 2017 (12,4%), fevereiro (14,1%) e março de 2018 (19,0%)."><div class="c"><b></b><i style="height:29px"></i><span>jan/17</span></div><div class="c"><b></b><i style="height:30px"></i><span></span></div><div class="c"><b></b><i style="height:46px"></i><span></span></div><div class="c"><b></b><i style="height:66px"></i><span></span></div><div class="c"><b></b><i style="height:30px"></i><span></span></div><div class="c"><b></b><i style="height:30px"></i><span></span></div><div class="c"><b></b><i style="height:28px"></i><span></span></div><div class="c"><b></b><i style="height:29px"></i><span></span></div><div class="c"><b></b><i style="height:44px"></i><span></span></div><div class="c"><b></b><i style="height:42px"></i><span></span></div><div class="c hot"><b>12,4%</b><i style="height:124px"></i><span>nov/17</span></div><div class="c"><b></b><i style="height:75px"></i><span></span></div><div class="c"><b></b><i style="height:57px"></i><span></span></div><div class="c hot fev"><b>14,1%</b><i style="height:141px"></i><span></span></div><div class="c hot"><b>19,0%</b><i style="height:190px"></i><span>mar/18</span></div><div class="c"><b></b><i style="height:45px"></i><span></span></div><div class="c"><b></b><i style="height:66px"></i><span></span></div><div class="c"><b></b><i style="height:12px"></i><span></span></div><div class="c"><b></b><i style="height:34px"></i><span></span></div><div class="c"><b></b><i style="height:62px"></i><span></span></div></div></div>
-    <div class="pane"><h3>A consulta que responde à pergunta</h3><pre tabindex="0">SELECT
+    <div class="pane"><h4>Pedidos entregues com atraso, por mês de compra</h4><div class="bars" role="img" aria-label="Taxa de atraso por mês de janeiro de 2017 a agosto de 2018. Picos em novembro de 2017 (12,4%), fevereiro (14,1%) e março de 2018 (19,0%)."><div class="c"><b></b><i style="height:29px"></i><span>jan/17</span></div><div class="c"><b></b><i style="height:30px"></i><span></span></div><div class="c"><b></b><i style="height:46px"></i><span></span></div><div class="c"><b></b><i style="height:66px"></i><span></span></div><div class="c"><b></b><i style="height:30px"></i><span></span></div><div class="c"><b></b><i style="height:30px"></i><span></span></div><div class="c"><b></b><i style="height:28px"></i><span></span></div><div class="c"><b></b><i style="height:29px"></i><span></span></div><div class="c"><b></b><i style="height:44px"></i><span></span></div><div class="c"><b></b><i style="height:42px"></i><span></span></div><div class="c hot"><b>12,4%</b><i style="height:124px"></i><span>nov/17</span></div><div class="c"><b></b><i style="height:75px"></i><span></span></div><div class="c"><b></b><i style="height:57px"></i><span></span></div><div class="c hot fev"><b>14,1%</b><i style="height:141px"></i><span></span></div><div class="c hot"><b>19,0%</b><i style="height:190px"></i><span>mar/18</span></div><div class="c"><b></b><i style="height:45px"></i><span></span></div><div class="c"><b></b><i style="height:66px"></i><span></span></div><div class="c"><b></b><i style="height:12px"></i><span></span></div><div class="c"><b></b><i style="height:34px"></i><span></span></div><div class="c"><b></b><i style="height:62px"></i><span></span></div></div></div>
+    <div class="pane"><h4>A consulta que responde à pergunta</h4><pre tabindex="0">SELECT
   postou_tarde,
   COUNT(*) FILTER (WHERE atrasou) AS atrasos,
   ROUND(100.0
@@ -156,81 +224,54 @@ GROUP BY postou_tarde;
     <div><dt>de nota média com mais de 7 dias de atraso, contra 4,29 no prazo</dt><dd class="bad">1,70</dd></div>
   </dl>
   <div class="read">
-    <div><h3>O que os dados mostram</h3><p>A maior parte do atraso surge depois da postagem. Três meses concentram 48% dos casos. Quando o vendedor posta tarde, porém, o risco sobe de 5,4% para 20,8%.</p></div>
-    <div><h3>O que eu recomendo</h3><p>Rever transporte e prazo prometido no Rio de Janeiro e cobrar postagem de 69 vendedores, 2,3% do total, que somam metade dos atrasos após postagem tardia.</p></div>
-    <div><h3>Como foi feito</h3><p>PostgreSQL, com CTEs, funções de janela e checagem de duplicidade e de datas antes da análise. Dados públicos da Olist.</p></div>
+    <div><h4>O que os dados mostram</h4><p>A maior parte do atraso surge depois da postagem. Três meses concentram 48% dos casos. Quando o vendedor posta tarde, porém, o risco sobe de 5,4% para 20,8%.</p></div>
+    <div><h4>O que eu recomendo</h4><p>Rever transporte e prazo prometido no Rio de Janeiro e cobrar postagem de 69 vendedores, 2,3% do total, que somam metade dos atrasos após postagem tardia.</p></div>
+    <div><h4>Como foi feito</h4><p>PostgreSQL, com CTEs, funções de janela e checagem de duplicidade e de datas antes da análise. Dados públicos da Olist.</p></div>
   </div>
   <a class="btn" href="https://github.com/bosenbeckerdepinhoalex-ux/portfolio/tree/main/sql-entregas">Ver as consultas no GitHub</a>
 </div></section>
 
-<section class="proj band" id="faturamento"><div class="in">
-  <div class="top"><div><div class="name">Faturamento e Metas</div><h2>Quem vende mais é quem mais cumpre a meta?</h2></div>
-  <p>Vendas de celulares, de janeiro de 2018 a setembro de 2023, com faturamento, metas e desempenho de cada vendedor.</p></div>
-  <div class="gal" tabindex="0" aria-label="Telas de Faturamento e Metas">
-    <figure><img src="faturamento-1.jpg" width="1456" height="806" alt="Visão geral do faturamento, metas e marcas"><figcaption>Visão geral: faturamento, meta e marcas</figcaption></figure>
-    <figure><img src="faturamento-2.jpg" width="1456" height="806" loading="lazy" alt="Ranking de vendedores e atingimento de meta"><figcaption>Vendedores: ranking e atingimento da meta</figcaption></figure>
+<section class="proj band" id="clientes"><div class="in">
+  <div class="top"><div><div class="name">Retenção de clientes</div><h3>Reativar quem sumiu ou fazer o cliente novo voltar?</h3></div>
+  <p>Análise de 18.402 compras de 4.334 clientes de uma loja online britânica, de dezembro de 2010 a dezembro de 2011.</p></div>
+  <div class="duo">
+    <div class="pane"><h4>Clientes novos que voltaram a comprar</h4><div class="rol" tabindex="0"><table class="ret"><thead><tr><th>1ª compra</th><th>Clientes</th><th>1 mês</th><th>2 meses</th><th>3 meses</th><th>6 meses</th></tr></thead><tbody><tr><th>jan/11</th><td>416</td><td style="background:color-mix(in srgb,var(--blue) 29%,transparent)">21,9%</td><td style="background:color-mix(in srgb,var(--blue) 40%,transparent)">26,7%</td><td style="background:color-mix(in srgb,var(--blue) 31%,transparent)">22,8%</td><td style="background:color-mix(in srgb,var(--blue) 36%,transparent)">24,8%</td></tr><tr><th>fev</th><td>380</td><td style="background:color-mix(in srgb,var(--blue) 21%,transparent)">18,7%</td><td style="background:color-mix(in srgb,var(--blue) 21%,transparent)">18,7%</td><td style="background:color-mix(in srgb,var(--blue) 45%,transparent)">28,7%</td><td style="background:color-mix(in srgb,var(--blue) 37%,transparent)">25,5%</td></tr><tr><th>mar</th><td>452</td><td style="background:color-mix(in srgb,var(--blue) 12%,transparent)">14,8%</td><td style="background:color-mix(in srgb,var(--blue) 36%,transparent)">25,2%</td><td style="background:color-mix(in srgb,var(--blue) 24%,transparent)">19,9%</td><td style="background:color-mix(in srgb,var(--blue) 40%,transparent)">26,8%</td></tr><tr><th>abr</th><td>300</td><td style="background:color-mix(in srgb,var(--blue) 26%,transparent)">21,0%</td><td style="background:color-mix(in srgb,var(--blue) 25%,transparent)">20,3%</td><td style="background:color-mix(in srgb,var(--blue) 26%,transparent)">21,0%</td><td style="background:color-mix(in srgb,var(--blue) 28%,transparent)">21,7%</td></tr><tr><th>mai</th><td>284</td><td style="background:color-mix(in srgb,var(--blue) 22%,transparent)">19,0%</td><td style="background:color-mix(in srgb,var(--blue) 18%,transparent)">17,3%</td><td style="background:color-mix(in srgb,var(--blue) 18%,transparent)">17,3%</td><td style="background:color-mix(in srgb,var(--blue) 39%,transparent)">26,4%</td></tr><tr><th>jun</th><td>242</td><td style="background:color-mix(in srgb,var(--blue) 18%,transparent)">17,4%</td><td style="background:color-mix(in srgb,var(--blue) 14%,transparent)">15,7%</td><td style="background:color-mix(in srgb,var(--blue) 39%,transparent)">26,4%</td><td class="na"></td></tr><tr><th>jul</th><td>187</td><td style="background:color-mix(in srgb,var(--blue) 18%,transparent)">17,6%</td><td style="background:color-mix(in srgb,var(--blue) 25%,transparent)">20,3%</td><td style="background:color-mix(in srgb,var(--blue) 30%,transparent)">22,5%</td><td class="na"></td></tr><tr><th>ago</th><td>169</td><td style="background:color-mix(in srgb,var(--blue) 24%,transparent)">20,1%</td><td style="background:color-mix(in srgb,var(--blue) 34%,transparent)">24,3%</td><td style="background:color-mix(in srgb,var(--blue) 34%,transparent)">24,3%</td><td class="na"></td></tr><tr><th>set</th><td>299</td><td style="background:color-mix(in srgb,var(--blue) 32%,transparent)">23,4%</td><td style="background:color-mix(in srgb,var(--blue) 48%,transparent)">30,1%</td><td class="na"></td><td class="na"></td></tr><tr><th>out</th><td>357</td><td style="background:color-mix(in srgb,var(--blue) 32%,transparent)">23,5%</td><td class="na"></td><td class="na"></td><td class="na"></td></tr></tbody></table></div></div>
+    <div class="pane"><h4>Como descobrir quem sumiu</h4><pre tabindex="0">-- "Sumiu" depende do ritmo de cada um
+WITH intervalos AS (
+  SELECT cliente_id, data_compra,
+    data_compra - LAG(data_compra) OVER (
+      PARTITION BY cliente_id
+      ORDER BY data_compra) AS dias
+  FROM visitas
+)
+SELECT cliente_id,
+  PERCENTILE_CONT(0.5) WITHIN GROUP
+    (ORDER BY dias) AS intervalo_tipico,
+  DATE '2011-12-10' - MAX(data_compra)
+    AS dias_sem_comprar
+FROM intervalos
+GROUP BY cliente_id
+HAVING COUNT(*) &gt;= 4;</pre></div>
   </div>
-  <div class="nav"><button type="button" data-d="-1">Anterior</button><button type="button" data-d="1">Próxima tela</button></div>
-  <dl class="kpi">
-    <div><dt>de faturamento no período</dt><dd>R$ 57,96 mi</dd></div>
-    <div><dt>da meta atingida</dt><dd class="bad">88,8%</dd></div>
-    <div><dt>que faltaram para a meta</dt><dd class="bad">R$ 7,3 mi</dd></div>
-    <div><dt>de ticket médio por pedido</dt><dd>R$ 4.202</dd></div>
-  </dl>
-  <div class="read">
-    <div><h3>O que os dados mostram</h3><p>Não. Diana é a 2ª em faturamento, mas só a 5ª em atingimento (88,1%). Nenhum dos oito vendedores bateu a meta no período.</p></div>
-    <div><h3>O que eu recomendo</h3><p>Acompanhar o atingimento junto com o ranking de vendas e começar por Diana, Beatriz, Leonardo e Maristela, que somam 70% do valor que faltou.</p></div>
-    <div><h3>Como foi feito</h3><p>Modelo estrela no Power BI, com tabelas de vendas e de metas ligadas às mesmas dimensões. Medidas DAX para meta e comparação entre períodos.</p></div>
-  </div>
-  <a class="btn" href="https://app.powerbi.com/view?r=eyJrIjoiZDhiYjc0MWMtYjhlNy00NDljLThjYTYtN2E2MzRiMDNjMmEzIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9">Abrir painel interativo</a>
+  <dl class="kpi"><div><dt>dos clientes novos voltam no mês seguinte</dt><dd class="bad">19,7%</dd></div><div><dt>do valor vem de 10% dos clientes</dt><dd>60%</dd></div><div><dt>bons clientes fugiram do próprio ritmo de compra</dt><dd>74</dd></div><div><dt>do valor total está nesses 74 clientes</dt><dd>1,9%</dd></div></dl>
+  <div class="read"><div><h4>O que os dados mostram</h4><p>Oito em cada dez clientes novos não voltam no mês seguinte. A lista de bons clientes sumidos é curta e vale pouco perto disso.</p></div><div><h4>O que eu recomendo</h4><p>Concentrar o esforço na segunda compra. Dos sumidos, ligar só para os 16 primeiros, que somam metade do valor da lista.</p></div><div><h4>Como foi feito</h4><p>PostgreSQL, com coorte, LAG e mediana. O valor desconta cancelamentos: um cliente de £ 168 mil ficou com £ 3 depois deles.</p></div></div>
+  <a class="btn" href="https://github.com/bosenbeckerdepinhoalex-ux/portfolio/tree/main/sql-clientes">Ver as consultas no GitHub</a>
 </div></section>
+</section>
 
-<section class="proj band" id="dre"><div class="in">
-  <div class="top"><div><div class="name">DRE: previsto e realizado</div><h2>O ano fechou acima do previsto. Dá para confiar no orçamento?</h2></div>
-  <p>Demonstrativo de resultado de 2021, conta a conta e mês a mês, para uma empresa de pedras lapidadas.</p></div>
-  <div class="gal"><figure><img src="dre-1.jpg" width="1456" height="806" loading="lazy" alt="Resumo do DRE com diferença mensal entre previsto e realizado"><figcaption>Resumo mensal: diferença entre previsto e realizado</figcaption></figure></div>
-  <dl class="kpi">
-    <div><dt>de resultado realizado</dt><dd>R$ 1,13 mi</dd></div>
-    <div><dt>acima do previsto</dt><dd>+7,9%</dd></div>
-    <div><dt>meses abaixo do previsto</dt><dd class="bad">5 de 12</dd></div>
-    <div><dt>em “Outras despesas”, a maior linha de gasto</dt><dd class="bad">R$ 1,55 mi</dd></div>
-  </dl>
-  <div class="read">
-    <div><h3>O que os dados mostram</h3><p>O saldo positivo do ano esconde erros grandes: julho ficou R$ 46 mil abaixo do previsto e agosto, R$ 53 mil acima.</p></div>
-    <div><h3>O que eu recomendo</h3><p>Abrir a conta “Outras despesas” antes de cortar gastos. Ela supera a de salários em 72% e não diz para onde o dinheiro foi.</p></div>
-    <div><h3>Como foi feito</h3><p>Power BI, com uma matriz que segue a estrutura do DRE, da receita ao resultado, e previsto e realizado lado a lado.</p></div>
-  </div>
-  <a class="btn" href="https://app.powerbi.com/view?r=eyJrIjoiNTI1ZjhkM2ItMWYwOC00MDZhLThlMTMtN2UwZWRiNWIxNDNiIiwidCI6IjY1OWNlMmI4LTA3MTQtNDE5OC04YzM4LWRjOWI2MGFhYmI1NyJ9">Abrir painel interativo</a>
-</div></section>
-
-<section class="proj band" id="crm"><div class="in">
-  <div class="top"><div><div class="name">Performance Comercial</div><h2>Por que o funil perde mais do que vende?</h2></div>
-  <p>Análise de 639 oportunidades de um CRM Bitrix24, feita em um desafio da Xperiun: conversão, canais e motivos de perda.</p></div>
-  <div class="gal"><figure><img src="crm-1.jpg" width="1456" height="506" loading="lazy" alt="Indicadores do funil, motivos de descarte e canais"><figcaption>Indicadores do funil, motivos de perda e canais. A tabela por vendedor foi omitida para não expor nomes.</figcaption></figure></div>
-  <dl class="kpi">
-    <div><dt>de conversão: 79 vendas em 639 oportunidades</dt><dd>12,4%</dd></div>
-    <div><dt>vendidos</dt><dd>R$ 41,4 mi</dd></div>
-    <div><dt>perdidos em 384 oportunidades</dt><dd class="bad">R$ 75,0 mi</dd></div>
-    <div><dt>das perdas por falta de perfil ou de orçamento</dt><dd class="bad">44,5%</dd></div>
-  </dl>
-  <div class="read">
-    <div><h3>O que os dados mostram</h3><p>171 das 384 perdas eram clientes sem perfil ou sem orçamento, algo que a qualificação pode identificar mais cedo.</p></div>
-    <div><h3>O que eu recomendo</h3><p>Validar perfil e orçamento já na pré-venda e tornar o canal de origem obrigatório: 103 oportunidades (16%) estão sem essa informação.</p></div>
-    <div><h3>Como foi feito</h3><p>Dados do Bitrix24 extraídos por API e analisados com medidas DAX no Power BI.</p></div>
-  </div>
-</div></section>
-
+<section class="area" id="n8n" aria-label="n8n">
+<div class="head band"><div class="in"><h2>n8n</h2><p>Automações que buscam o dado, decidem e avisam.</p></div></div>
 <section class="proj band" id="alerta"><div class="in">
-  <div class="top"><div><div class="name">Alerta econômico, em n8n</div><h2>Como saber que o cenário mudou sem abrir o painel todo dia?</h2></div>
+  <div class="top"><div><div class="name">Alerta econômico</div><h3>Como saber que o cenário mudou sem abrir o painel todo dia?</h3></div>
   <p>Automação que consulta o Banco Central em dias úteis e só manda e-mail quando IPCA, Selic ou dólar passam de um limite definido.</p></div>
-  <div class="gal"><figure><img src="n8n-1.jpg" width="1200" height="350" loading="lazy" alt="Fluxo no n8n: agenda, lista de séries, API do Banco Central, regras, decisão, e-mail e registro do estado"><figcaption>O fluxo no editor do n8n. Para usar, basta conectar uma conta de Gmail no nó de e-mail.</figcaption></figure></div>
+  <div class="gal"><figure class="wide"><img src="n8n-1.jpg" width="1200" height="350" loading="lazy" alt="Fluxo no n8n: agenda, lista de séries, API do Banco Central, regras, decisão, e-mail e registro do estado"><figcaption>O fluxo no editor do n8n. Para usar, basta conectar uma conta de Gmail no nó de e-mail.</figcaption></figure></div>
   <div class="duo" style="margin-top:28px">
-    <div class="pane"><h3>Quando ele avisa</h3><ol class="flow">
+    <div class="pane"><h4>Quando ele avisa</h4><ol class="flow">
       <li><b>IPCA em 12 meses</b><span>Dado novo acima do teto de 4,50%</span></li>
       <li><b>Meta da Selic</b><span>Qualquer mudança</span></li>
       <li><b>Dólar</b><span>Variação de 2% ou mais desde a última execução</span></li>
       <li><b>Falha na coleta</b><span>Algum indicador ficou sem resposta</span></li></ol></div>
-    <div class="pane"><h3>Exemplo de mensagem, com dados de 23/12/2026</h3><pre tabindex="0">ALERTAS
+    <div class="pane"><h4>Exemplo de mensagem, com dados de 23/12/2026</h4><pre tabindex="0">ALERTAS
 IPCA em 12 meses: 4,82%,
 acima do teto de 4,50%
 
@@ -240,12 +281,58 @@ Meta da Selic: 13,75%
 Dólar (venda): R$ 5,6568</pre></div>
   </div>
   <div class="read" style="margin-top:32px">
-    <div><h3>O problema escondido</h3><p>A série da Selic vem com datas futuras, até a próxima reunião do Copom. Comparar os dois últimos pontos nunca mostraria uma mudança.</p></div>
-    <div><h3>Como resolvi</h3><p>O fluxo guarda o último valor visto e compara com ele. Se a coleta falhar, também avisa, para o silêncio não parecer normalidade.</p></div>
-    <div><h3>Como foi feito</h3><p>n8n, com a API pública do Banco Central e regras em JavaScript. O arquivo do fluxo está no GitHub.</p></div>
+    <div><h4>O problema escondido</h4><p>A série da Selic vem com datas futuras, até a próxima reunião do Copom. Comparar os dois últimos pontos nunca mostraria uma mudança.</p></div>
+    <div><h4>Como resolvi</h4><p>O fluxo guarda o último valor visto e compara com ele. Se a coleta falhar, também avisa, para o silêncio não parecer normalidade.</p></div>
+    <div><h4>Como foi feito</h4><p>n8n, com a API pública do Banco Central e regras em JavaScript. O arquivo do fluxo está no GitHub.</p></div>
   </div>
   <a class="btn" href="https://github.com/bosenbeckerdepinhoalex-ux/portfolio/tree/main/n8n-alerta-economico">Ver o fluxo no GitHub</a>
 </div></section>
+
+<section class="proj band" id="lead"><div class="in">
+  <div class="top"><div><div class="name">Lead qualificado no HubSpot</div><h3>Como o lead chega ao vendedor já com prioridade?</h3></div>
+  <p>Automação que confere o CNPJ do formulário, busca os dados da empresa, define a prioridade e grava no CRM.</p></div>
+  <div class="gal"><figure class="wide"><img src="n8n-2.jpg" width="1752" height="537" loading="lazy" alt="Fluxo no n8n: formulário, validação do CNPJ, consulta à BrasilAPI, classificação, gravação no HubSpot e aviso ao vendedor"><figcaption>O fluxo no editor do n8n. Para usar, é preciso conectar as contas do HubSpot e do Gmail.</figcaption></figure></div><div class="duo" style="margin-top:28px">
+    <div class="pane"><h4>Como a prioridade é definida</h4><ol class="flow">
+      <li><b>Porte da empresa</b><span>De 1 a 3 pontos</span></li>
+      <li><b>Setor de transporte ou armazenagem</b><span>3 pontos</span></li>
+      <li><b>Região Sul</b><span>2 pontos</span></li>
+      <li><b>Dois anos ou mais de atividade</b><span>1 ponto</span></li></ol></div>
+    <div class="pane"><h4>Exemplo, com empresa fictícia</h4><pre tabindex="0">Transportadora Exemplo, Blumenau (SC)
+
+Prioridade: A (9 pontos)
+
+Motivo: porte demais,
+setor no perfil,
+região no perfil,
+16 anos de atividade</pre></div>
+  </div>
+  <div style="height:32px"></div>
+  <div class="read"><div><h4>O problema escondido</h4><p>Se a consulta de CNPJ sai do ar, um fluxo comum para e o lead some sem ninguém perceber.</p></div><div><h4>Como resolvi</h4><p>O lead entra no CRM mesmo assim, marcado para revisão. Se a empresa já existe, o fluxo atualiza em vez de duplicar.</p></div><div><h4>Como foi feito</h4><p>n8n, com BrasilAPI, API do HubSpot e regras em JavaScript. Nome e idade dos sócios não vão para o CRM.</p></div></div>
+  <a class="btn" href="https://github.com/bosenbeckerdepinhoalex-ux/portfolio/tree/main/n8n-lead-cnpj">Ver o fluxo no GitHub</a>
+</div></section>
+</section>
+
+<section class="area" id="python" aria-label="Python">
+<div class="head band"><div class="in"><h2>Python</h2><p>Machine learning e análise de séries econômicas.</p></div></div>
+<section class="proj band" id="previsao"><div class="in">
+  <div class="top"><div><div class="name">Machine learning: risco de atraso</div><h3>Dá para prever o atraso na hora da compra?</h3></div>
+  <p>Modelo que ordena os pedidos da Olist pelo risco de atrasar, usando só o que se sabe no momento da compra. Continua a análise de entregas em SQL.</p></div>
+  <div class="gal"><figure class="wide"><img src="python-previsao-atraso/resultado.png" width="1690" height="650" loading="lazy" alt="À esquerda, curva de atrasos encontrados por três modelos. À direita, peso de cada informação na previsão."><figcaption>Regressão logística: 10% dos pedidos concentram 26% dos atrasos. O prazo prometido é o que mais pesa.</figcaption></figure></div>
+  <dl class="kpi"><div><dt>dos atrasos estão nos 10% de maior risco</dt><dd>26%</dd></div><div><dt>melhor que sortear pedidos</dt><dd>2,6x</dd></div><div><dt>dos avisados atrasam, contra 4,4% na média</dt><dd>12%</dd></div><div><dt>pedidos no teste, todos posteriores ao treino</dt><dd>25.352</dd></div></dl>
+  <div class="read"><div><h4>O que os dados mostram</h4><p>No teste, 11% dos pedidos com prazo de até 10 dias atrasaram, contra 1% acima de 30 dias. O modelo mais simples ganhou do mais sofisticado quando testado em meses futuros.</p></div><div><h4>O que eu recomendo</h4><p>Usar para ações baratas, como acompanhar o pedido ou rever o prazo. Cupom para todos os avisados não se justifica: 88% chegam em dia.</p></div><div><h4>Como foi feito</h4><p>Python, com pandas e scikit-learn. Treino até abril de 2018 e teste de maio a agosto, sem deixar o futuro vazar para o treino.</p></div></div>
+  <a class="btn" href="https://github.com/bosenbeckerdepinhoalex-ux/portfolio/tree/main/python-previsao-atraso">Ver o código no GitHub</a>
+</div></section>
+
+<section class="proj band" id="focus"><div class="in">
+  <div class="top"><div><div class="name">Focus e inflação</div><h3>O mercado acerta a inflação?</h3></div>
+  <p>Compara a projeção do Boletim Focus para 12 meses com o IPCA que veio depois. São 287 meses, de janeiro de 2003 a novembro de 2026.</p></div>
+  <div class="gal"><figure class="wide"><img src="python-focus-inflacao/resultado.png" width="1690" height="650" loading="lazy" alt="Linhas do IPCA realizado e da projeção do Focus feita 12 meses antes, de 2003 a 2026"><figcaption>Em vermelho, os períodos em que a inflação veio acima do previsto.</figcaption></figure></div>
+  <dl class="kpi"><div><dt>de erro médio da projeção</dt><dd class="bad">1,84 p.p.</dd></div><div><dt>de erro se a aposta fosse repetir o passado</dt><dd>2,43 p.p.</dd></div><div><dt>dos meses com erro de até 1 ponto</dt><dd>45%</dd></div><div><dt>dos meses com inflação acima do previsto</dt><dd class="bad">63%</dd></div></dl>
+  <div class="read"><div><h4>O que os dados mostram</h4><p>O Focus erra menos que repetir o passado, mas não antecipou as altas de 2003, 2015 e 2021. Na maior parte do tempo, a inflação surpreende para cima.</p></div><div><h4>O que eu recomendo</h4><p>Orçar com faixa, não com um número só. A projeção de 5,52% para dezembro de 2027 vira algo entre 4,0% e 9,4%, pelos erros passados.</p></div><div><h4>Como foi feito</h4><p>Python, com pandas e matplotlib, e séries do Banco Central por API. As janelas de 12 meses se sobrepõem, o que reduz a amostra real.</p></div></div>
+  <a class="btn" href="https://github.com/bosenbeckerdepinhoalex-ux/portfolio/tree/main/python-focus-inflacao">Ver o código no GitHub</a>
+</div></section>
+</section>
+
 </main>
 
 <style>
@@ -259,7 +346,7 @@ Dólar (venda): R$ 5,6568</pre></div>
 @media(max-width:760px){.exp .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.exp li{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
-<section class="exp band"><div class="in">
+<section class="exp band" id="sobre"><div class="in">
   <div><h2>Experiência</h2><ol>
     <li><time>jun. 2026 – hoje</time><div><b>Analista de Dados, Conecta Ads</b><p>Suporte analítico ao time de vendas, com Power BI, Excel, dados do HubSpot via API e automações em n8n.</p></div></li>
     <li><time>dez. 2024 – mai. 2026</time><div><b>Dados, Marketing e Novos Negócios, emiteaí</b><p>Indicadores do time de pré-vendas, KPIs de campanhas e análise de mercado.</p></div></li>
@@ -283,6 +370,16 @@ Dólar (venda): R$ 5,6568</pre></div>
 <div class="row"><a class="btn" href="https://www.linkedin.com/in/alexbosenbeckerdepinho">Falar pelo LinkedIn</a><a href="mailto:alexbdepinho@hotmail.com">alexbdepinho@hotmail.com</a></div></div></footer>
 
 <script>
+{
+  const links = new Map([...document.querySelectorAll('.menu a')].map(a => [a.hash.slice(1), a]));
+  const alvos = [...links.keys()].map(id => document.getElementById(id));
+  const marcar = () => {
+    let atual = null;
+    for (const s of alvos) if (s.getBoundingClientRect().top <= 120) atual = s.id;
+    for (const [id, a] of links) { a.classList.toggle('on', id === atual); id === atual ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }
+  };
+  addEventListener('scroll', marcar, {passive: true}); marcar();
+}
 {
   for (const nav of document.querySelectorAll('.nav')) {
     const gal = nav.previousElementSibling;
