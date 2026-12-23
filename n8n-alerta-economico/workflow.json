@@ -1,0 +1,243 @@
+{
+  "name": "Alerta de indicadores econômicos",
+  "nodes": [
+    {
+      "id": "a1",
+      "name": "Dias úteis às 8h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1-5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "name": "Teste manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        208
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "a3",
+      "name": "Séries",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        112
+      ],
+      "parameters": {
+        "jsCode": "// Uma linha por indicador. Para acompanhar outro, basta adicionar aqui.\n// Regras: \"teto\" avisa acima do limite; \"mudou\" avisa em qualquer troca de valor;\n// \"variacao\" avisa quando oscila mais que o limite, em %.\nreturn [\n  { json: { codigo: 13522, nome: 'IPCA em 12 meses',  unidade: '%',  casas: 2, regra: 'teto',     limite: 4.5 } },\n  { json: { codigo: 432,   nome: 'Meta da Selic',     unidade: '%',  casas: 2, regra: 'mudou',    limite: null } },\n  { json: { codigo: 1,     nome: 'Dólar (venda)',     unidade: 'R$', casas: 4, regra: 'variacao', limite: 2 } },\n];"
+      }
+    },
+    {
+      "id": "a4",
+      "name": "API do Banco Central",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        416,
+        112
+      ],
+      "parameters": {
+        "url": "=https://api.bcb.gov.br/dados/serie/bcdata.sgs.{{ $json.codigo }}/dados/ultimos/1?formato=json",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "a5",
+      "name": "Avaliar regras",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        112
+      ],
+      "parameters": {
+        "jsCode": "// Compara cada indicador com o valor guardado na última execução.\n// Por que não comparar os dois últimos pontos da API? A série da Selic (432)\n// vem preenchida até a próxima reunião do Copom, com datas futuras. Os dois\n// últimos pontos são sempre iguais e a mudança passaria batida.\nconst anterior = $getWorkflowStaticData('global').indicadores || {};\nconst series = $('Séries').all().map(i => i.json);\nconst respostas = $input.all();\n\nconst novoEstado = { ...anterior };\nconst alertas = [], resumo = [], falhas = [];\n\nseries.forEach((s, i) => {\n  const corpo = respostas[i]?.json?.body;\n  const ponto = Array.isArray(corpo) ? corpo[corpo.length - 1] : null;\n  const valor = ponto ? Number(ponto.valor) : NaN;\n  if (!Number.isFinite(valor)) { falhas.push(s.nome); return; } // mantém o estado antigo\n\n  const fmt = v => {\n    const n = v.toFixed(s.casas).replace('.', ',');\n    return s.unidade === 'R$' ? `R$ ${n}` : `${n}${s.unidade}`;\n  };\n  const ant = anterior[s.codigo];\n  const dadoNovo = !ant || ant.data !== ponto.data;\n\n  if (s.regra === 'teto' && dadoNovo && valor > s.limite)\n    alertas.push(`${s.nome}: ${fmt(valor)}, acima do teto de ${fmt(s.limite)}`);\n  if (s.regra === 'mudou' && ant && ant.valor !== valor)\n    alertas.push(`${s.nome}: de ${fmt(ant.valor)} para ${fmt(valor)}`);\n  if (s.regra === 'variacao' && ant && dadoNovo) {\n    const v = (valor / ant.valor - 1) * 100;\n    if (Math.abs(v) >= s.limite)\n      alertas.push(`${s.nome}: ${v > 0 ? '+' : ''}${v.toFixed(1).replace('.', ',')}%, em ${fmt(valor)}`);\n  }\n  resumo.push(`${s.nome}: ${fmt(valor)}`);\n  novoEstado[s.codigo] = { data: ponto.data, valor };\n});\n\nconst partes = [];\nif (alertas.length) partes.push('ALERTAS\\n' + alertas.join('\\n'));\nif (falhas.length)  partes.push('SEM RESPOSTA DO BANCO CENTRAL\\n' + falhas.join('\\n'));\nif (resumo.length)  partes.push('VALORES ATUAIS\\n' + resumo.join('\\n'));\n\nreturn [{ json: {\n  avisar: alertas.length > 0 || falhas.length > 0,  // falha também avisa: silêncio não pode parecer normalidade\n  assunto: alertas.length ? `Indicadores: ${alertas.length} alerta(s)` : 'Indicadores: falha na coleta',\n  mensagem: partes.join('\\n\\n'),\n  novoEstado,\n} }];"
+      }
+    },
+    {
+      "id": "a6",
+      "name": "Precisa avisar?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        832,
+        112
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.avisar }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a7",
+      "name": "Enviar e-mail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1040,
+        -32
+      ],
+      "parameters": {
+        "sendTo": "seu-email@exemplo.com",
+        "subject": "={{ $json.assunto }}",
+        "emailType": "text",
+        "message": "={{ $json.mensagem }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "a8",
+      "name": "Salvar estado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        112
+      ],
+      "parameters": {
+        "jsCode": "// Fica no fim de propósito: se o e-mail falhar, o fluxo para antes daqui,\n// o estado não avança e o alerta sai de novo na próxima execução.\nconst { novoEstado } = $('Avaliar regras').first().json;\n$getWorkflowStaticData('global').indicadores = novoEstado;\nreturn [{ json: { salvo: true, indicadores: novoEstado } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Dias úteis às 8h": {
+      "main": [
+        [
+          {
+            "node": "Séries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Teste manual": {
+      "main": [
+        [
+          {
+            "node": "Séries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Séries": {
+      "main": [
+        [
+          {
+            "node": "API do Banco Central",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "API do Banco Central": {
+      "main": [
+        [
+          {
+            "node": "Avaliar regras",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avaliar regras": {
+      "main": [
+        [
+          {
+            "node": "Precisa avisar?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Precisa avisar?": {
+      "main": [
+        [
+          {
+            "node": "Enviar e-mail",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Salvar estado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar e-mail": {
+      "main": [
+        [
+          {
+            "node": "Salvar estado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo"
+  },
+  "active": false,
+  "pinData": {}
+}
