@@ -1,0 +1,323 @@
+{
+  "name": "Lead com CNPJ para o HubSpot",
+  "nodes": [
+    {
+      "id": "b1",
+      "name": "Formulário do site",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        112
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "lead-cnpj"
+    },
+    {
+      "id": "b2",
+      "name": "Validar CNPJ",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        112
+      ],
+      "parameters": {
+        "jsCode": "// Aceita o CNPJ numérico e o alfanumérico (letras e números nas 12 primeiras posições).\n// No cálculo do dígito, cada caractere vale o código ASCII menos 48: '0' = 0, 'A' = 17.\nconst corpo = $input.first().json.body ?? {};\nconst cnpj = String(corpo.cnpj ?? '').toUpperCase().replace(/[^0-9A-Z]/g, '');\n\nconst digito = base => {\n  let soma = 0, peso = 2;\n  for (const c of [...base].reverse()) {\n    soma += (c.charCodeAt(0) - 48) * peso;\n    peso = peso === 9 ? 2 : peso + 1;\n  }\n  const r = soma % 11;\n  return r < 2 ? 0 : 11 - r;\n};\nconst valida = c => {\n  if (!/^[0-9A-Z]{12}[0-9]{2}$/.test(c) || /^(.)\\1+$/.test(c)) return false;\n  const d1 = digito(c.slice(0, 12));\n  return c.endsWith(`${d1}${digito(c.slice(0, 12) + d1)}`);\n};\n\nreturn [{ json: {\n  valido: valida(cnpj),\n  cnpj,\n  nome: String(corpo.nome ?? '').trim(),\n  email: String(corpo.email ?? '').trim().toLowerCase(),\n} }];"
+      }
+    },
+    {
+      "id": "b3",
+      "name": "CNPJ válido?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        416,
+        112
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.valido }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b4",
+      "name": "Responder erro",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        624,
+        272
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, erro: \"CNPJ inválido\" }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "b5",
+      "name": "Consultar BrasilAPI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        624,
+        16
+      ],
+      "parameters": {
+        "url": "=https://brasilapi.com.br/api/cnpj/v1/{{ $json.cnpj }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "b6",
+      "name": "Classificar lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        832,
+        16
+      ],
+      "parameters": {
+        "jsCode": "// Regras do perfil de cliente. Ajuste aqui, sem mexer no resto do fluxo.\nconst PERFIL = {\n  ufs: ['SC', 'PR', 'RS'],\n  cnaes: ['49', '52'],          // transporte terrestre; armazenagem e apoio ao transporte\n  anosMinimos: 2,\n};\n\nconst lead = $('Validar CNPJ').first().json;\nconst r = $input.first().json;\nconst e = r.statusCode === 200 ? r.body : null;\n\n// Consulta fora do ar ou CNPJ não encontrado: o lead entra assim mesmo, para revisão.\nif (!e) {\n  return [{ json: { ...lead, prioridade: 'Revisar', pontos: null,\n    motivo: r.statusCode === 404 ? 'CNPJ não encontrado na consulta' : 'Consulta de CNPJ indisponível',\n    propriedades: { cnpj: lead.cnpj, name: lead.nome || lead.cnpj, prioridade_lead: 'Revisar' } } }];\n}\n\nconst anos = (Date.now() - new Date(e.data_inicio_atividade)) / 31557600000;\nconst cnae = String(e.cnae_fiscal).padStart(7, '0');\nconst criterios = [\n  [e.codigo_porte === 5 ? 3 : e.codigo_porte === 3 ? 2 : 1, `porte ${String(e.porte).toLowerCase()}`],\n  [PERFIL.cnaes.some(c => cnae.startsWith(c)) ? 3 : 0, 'setor no perfil'],\n  [PERFIL.ufs.includes(e.uf) ? 2 : 0, 'região no perfil'],\n  [anos >= PERFIL.anosMinimos ? 1 : 0, `${Math.floor(anos)} anos de atividade`],\n];\nconst pontos = criterios.reduce((s, [p]) => s + p, 0);\nconst ativa = e.descricao_situacao_cadastral === 'ATIVA';\nconst prioridade = !ativa ? 'Descartar' : pontos >= 7 ? 'A' : pontos >= 4 ? 'B' : 'C';\nconst motivo = ativa\n  ? criterios.filter(([p]) => p > 0).map(([, t]) => t).join(', ')\n  : `situação cadastral ${String(e.descricao_situacao_cadastral).toLowerCase()}`;\n\n// A consulta também devolve nome e idade dos sócios. Não são necessários aqui, então não vão para o CRM.\nreturn [{ json: { ...lead, prioridade, pontos, motivo,\n  propriedades: {\n    cnpj: lead.cnpj, name: e.nome_fantasia || e.razao_social, city: e.municipio, state: e.uf,\n    prioridade_lead: prioridade, motivo_prioridade: motivo,\n  } } }];"
+      }
+    },
+    {
+      "id": "b7",
+      "name": "Gravar no HubSpot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        16
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/companies/batch/upsert",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ inputs: [{ idProperty: \"cnpj\", id: $json.cnpj, properties: $json.propriedades }] }) }}",
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "b8",
+      "name": "Prioridade A?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        16
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $('Classificar lead').first().json.prioridade }}",
+              "rightValue": "A",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b9",
+      "name": "Avisar vendedor",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1456,
+        -128
+      ],
+      "parameters": {
+        "sendTo": "vendedor@exemplo.com",
+        "subject": "=Lead A: {{ $('Classificar lead').first().json.propriedades.name }}",
+        "emailType": "text",
+        "message": "={{ $('Classificar lead').first().json.motivo }}\n\nContato: {{ $('Classificar lead').first().json.nome }} ({{ $('Classificar lead').first().json.email }})",
+        "options": {}
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "b10",
+      "name": "Responder ok",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1664,
+        16
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true }) }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Formulário do site": {
+      "main": [
+        [
+          {
+            "node": "Validar CNPJ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar CNPJ": {
+      "main": [
+        [
+          {
+            "node": "CNPJ válido?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CNPJ válido?": {
+      "main": [
+        [
+          {
+            "node": "Consultar BrasilAPI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar BrasilAPI": {
+      "main": [
+        [
+          {
+            "node": "Classificar lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classificar lead": {
+      "main": [
+        [
+          {
+            "node": "Gravar no HubSpot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar no HubSpot": {
+      "main": [
+        [
+          {
+            "node": "Prioridade A?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prioridade A?": {
+      "main": [
+        [
+          {
+            "node": "Avisar vendedor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder ok",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar vendedor": {
+      "main": [
+        [
+          {
+            "node": "Responder ok",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo"
+  },
+  "active": false,
+  "pinData": {}
+}
