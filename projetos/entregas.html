@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O atraso é culpa do vendedor ou do transporte? | Alex Bosenbecker</title>
+<meta name="description" content="Em 72% dos atrasos, o vendedor postou no prazo. O problema apareceu depois.">
+<meta property="og:type" content="website"><meta property="og:title" content="O atraso é culpa do vendedor ou do transporte? | Alex Bosenbecker"><meta property="og:description" content="Em 72% dos atrasos, o vendedor postou no prazo. O problema apareceu depois.">
+<meta property="og:url" content="https://bosenbeckerdepinhoalex-ux.github.io/portfolio/projetos/entregas.html"><meta property="og:image" content="https://bosenbeckerdepinhoalex-ux.github.io/portfolio/img/card-entregas.png">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header class="topo"><a href="../index.html">Alex<span class="n1"> Bosenbecker</span><span class="n2"> de Pinho</span></a><nav aria-label="Principal"><a href="../index.html#projetos">Projetos</a><a href="../index.html#carreira">Carreira</a><a href="#contato">Contato</a></nav></header>
+<main><article class="caso"><p class="volta"><a href="../index.html#projetos">Projetos</a> / Entregas atrasadas</p><h1>O atraso é culpa do vendedor ou do transporte?</h1><div class="corpo"><div class="texto"><p>Na maior parte das vezes, o atraso surge depois da postagem: em 72,2% dos casos, o vendedor postou no prazo. Postar tarde ainda pesa, e leva o risco de 5,4% para 20,8%.</p><pre tabindex="0"><code>SELECT
+  postou_tarde,
+  SUM(atrasou) AS atrasos,
+  CAST(100.0 * SUM(atrasou) / SUM(SUM(atrasou)) OVER ()
+    AS decimal(5,1)) AS pct_dos_atrasos
+FROM olist.vw_entregas
+GROUP BY postou_tarde
+ORDER BY atrasos DESC;
+
+postou_tarde  atrasos  pct_dos_atrasos
+------------  -------  ---------------
+           0     4719             72.2
+           1     1814             27.8</code></pre><h2>O atraso vem em picos</h2><figure class="graf"><div class="barras" role="img" aria-label="Taxa de atraso por mês, de janeiro de 2017 a agosto de 2018. Picos em novembro de 2017 (12,4%), fevereiro (14,1%) e março de 2018 (19,0%)."><div class=""><b></b><i style="height:31px"></i><span>jan/17</span></div><div class=""><b></b><i style="height:32px"></i><span></span></div><div class=""><b></b><i style="height:48px"></i><span></span></div><div class=""><b></b><i style="height:69px"></i><span></span></div><div class=""><b></b><i style="height:32px"></i><span></span></div><div class=""><b></b><i style="height:32px"></i><span></span></div><div class=""><b></b><i style="height:29px"></i><span></span></div><div class=""><b></b><i style="height:31px"></i><span></span></div><div class=""><b></b><i style="height:46px"></i><span></span></div><div class=""><b></b><i style="height:44px"></i><span></span></div><div class="pico"><b>12,4%</b><i style="height:131px"></i><span>nov/17</span></div><div class=""><b></b><i style="height:79px"></i><span></span></div><div class=""><b></b><i style="height:60px"></i><span></span></div><div class="pico fev"><b>14,1%</b><i style="height:148px"></i><span></span></div><div class="pico"><b>19,0%</b><i style="height:200px"></i><span>mar/18</span></div><div class=""><b></b><i style="height:47px"></i><span></span></div><div class=""><b></b><i style="height:69px"></i><span></span></div><div class=""><b></b><i style="height:13px"></i><span></span></div><div class=""><b></b><i style="height:36px"></i><span></span></div><div class=""><b></b><i style="height:65px"></i><span>ago/18</span></div></div><figcaption>Pedidos entregues com atraso, por mês de compra. Três meses concentram 48% dos casos.</figcaption></figure><h2>Onde agir primeiro</h2><p>No Rio de Janeiro, rever transporte e prazo prometido: o estado tem 12,8% dos pedidos e 22,9% dos atrasos. Com vendedores, cobrar postagem de 69 deles. São 2,3% do total e somam metade dos atrasos que vieram depois de postagem tardia.</p><h2>Até onde dá para concluir</h2><p>Postar no prazo não prova falha da transportadora. O prazo prometido ao cliente pode ter sido curto demais.</p></div><aside class="ficha" aria-label="Resumo"><dl class="num"><div><dt>6,8%</dt><dd>dos pedidos chegaram depois do prazo</dd></div><div><dt>72,2%</dt><dd>dos atrasos com postagem no prazo</dd></div><div><dt>22,9%</dt><dd>dos atrasos no Rio, com 12,8% dos pedidos</dd></div><div><dt>1,70</dt><dd>de nota média com mais de 7 dias de atraso, contra 4,29 no prazo</dd></div></dl><dl class="dados"><div><dt>Ferramenta</dt><dd>SQL</dd></div><div><dt>Dados</dt><dd>96.469 pedidos entregues da Olist</dd></div><div><dt>Período</dt><dd>2016 a 2018</dd></div><div><dt>Técnicas</dt><dd>SQL Server (T-SQL), CTEs, funções de janela</dd></div></dl><a class="bt cheio" href="https://github.com/bosenbeckerdepinhoalex-ux/portfolio/tree/main/sql-entregas">Ver as consultas no GitHub</a></aside></div></article><nav class="passa" aria-label="Outros projetos"><a href="monitor.html"><span>Anterior</span>Os juros altos ainda conseguem segurar a inflação?</a><a class="prox" href="previsao.html"><span>Próximo</span>Dá para prever o atraso na hora da compra?</a></nav></main>
+<footer class="fim" id="contato"><div><h2>Vamos conversar</h2><p>alexbdepinho@hotmail.com</p></div><div class="botoes"><a class="bt cheio" href="https://www.linkedin.com/in/alexbosenbeckerdepinho">LinkedIn</a><a class="bt" href="mailto:alexbdepinho@hotmail.com">Enviar e-mail</a></div></footer>
+</body>
+</html>

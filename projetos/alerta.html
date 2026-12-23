@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como saber que o cenário mudou sem abrir o painel todo dia? | Alex Bosenbecker</title>
+<meta name="description" content="O fluxo consulta o Banco Central em dias úteis e só manda e-mail quando algo relevante muda.">
+<meta property="og:type" content="website"><meta property="og:title" content="Como saber que o cenário mudou sem abrir o painel todo dia? | Alex Bosenbecker"><meta property="og:description" content="O fluxo consulta o Banco Central em dias úteis e só manda e-mail quando algo relevante muda.">
+<meta property="og:url" content="https://bosenbeckerdepinhoalex-ux.github.io/portfolio/projetos/alerta.html"><meta property="og:image" content="https://bosenbeckerdepinhoalex-ux.github.io/portfolio/img/card-alerta.jpg">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header class="topo"><a href="../index.html">Alex<span class="n1"> Bosenbecker</span><span class="n2"> de Pinho</span></a><nav aria-label="Principal"><a href="../index.html#projetos">Projetos</a><a href="../index.html#carreira">Carreira</a><a href="#contato">Contato</a></nav></header>
+<main><article class="caso"><p class="volta"><a href="../index.html#projetos">Projetos</a> / Alerta econômico</p><h1>Como saber que o cenário mudou sem abrir o painel todo dia?</h1><div class="corpo"><div class="texto"><p>O fluxo consulta o Banco Central em dias úteis, às 8h, e só manda e-mail quando IPCA, Selic ou dólar passam de um limite definido.</p><figure class="tela larga" tabindex="0"><div class="rolo"><img src="../n8n-1.jpg" width="1200" height="350" alt="Fluxo no n8n: agenda, séries, API do Banco Central, regras, decisão, e-mail e registro do estado" loading=lazy></div><figcaption>O fluxo no editor do n8n. Para usar, é preciso conectar uma conta de Gmail.</figcaption></figure><h2>Quando ele avisa</h2><table class="regras"><tbody><tr><th>IPCA em 12 meses</th><td>Dado novo acima do teto de 4,50%</td></tr><tr><th>Meta da Selic</th><td>Qualquer mudança</td></tr><tr><th>Dólar</th><td>Variação de 2% ou mais desde a última execução</td></tr><tr><th>Falha na coleta</th><td>Algum indicador ficou sem resposta</td></tr></tbody></table><h2>A armadilha da Selic</h2><p>A série da Selic vem com datas futuras, até a próxima reunião do Copom. Comparar os dois últimos pontos nunca mostraria uma mudança. Por isso o fluxo guarda o último valor visto e compara com ele.</p><p>O valor só é guardado depois do e-mail. Se o envio falhar, o alerta sai de novo na execução seguinte.</p><h2>Mensagem com dados de 23/12/2026</h2><pre tabindex="0"><code>ALERTAS
+IPCA em 12 meses: 4,82%, acima do teto de 4,50%
+
+VALORES ATUAIS
+IPCA em 12 meses: 4,82%
+Meta da Selic: 13,75%
+Dólar (venda): R$ 5,6568</code></pre></div><aside class="ficha" aria-label="Resumo"><dl class="dados"><div><dt>Ferramenta</dt><dd>n8n</dd></div><div><dt>Dados</dt><dd>API pública do Banco Central</dd></div><div><dt>Frequência</dt><dd>Dias úteis, às 8h</dd></div><div><dt>Técnicas</dt><dd>n8n, JavaScript</dd></div></dl><a class="bt cheio" href="https://github.com/bosenbeckerdepinhoalex-ux/portfolio/tree/main/n8n-alerta-economico">Ver o fluxo no GitHub</a></aside></div></article><nav class="passa" aria-label="Outros projetos"><a href="clientes.html"><span>Anterior</span>Reativar quem sumiu ou fazer o cliente novo voltar?</a><a class="prox" href="crm.html"><span>Próximo</span>Por que o funil perde mais do que vende?</a></nav></main>
+<footer class="fim" id="contato"><div><h2>Vamos conversar</h2><p>alexbdepinho@hotmail.com</p></div><div class="botoes"><a class="bt cheio" href="https://www.linkedin.com/in/alexbosenbeckerdepinho">LinkedIn</a><a class="bt" href="mailto:alexbdepinho@hotmail.com">Enviar e-mail</a></div></footer>
+</body>
+</html>

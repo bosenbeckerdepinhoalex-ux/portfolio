@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reativar quem sumiu ou fazer o cliente novo voltar? | Alex Bosenbecker</title>
+<meta name="description" content="O cliente novo. Só 19,7% voltam no mês seguinte, e os bons clientes sumidos valem 1,9% do total.">
+<meta property="og:type" content="website"><meta property="og:title" content="Reativar quem sumiu ou fazer o cliente novo voltar? | Alex Bosenbecker"><meta property="og:description" content="O cliente novo. Só 19,7% voltam no mês seguinte, e os bons clientes sumidos valem 1,9% do total.">
+<meta property="og:url" content="https://bosenbeckerdepinhoalex-ux.github.io/portfolio/projetos/clientes.html"><meta property="og:image" content="https://bosenbeckerdepinhoalex-ux.github.io/portfolio/img/card-clientes.png">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header class="topo"><a href="../index.html">Alex<span class="n1"> Bosenbecker</span><span class="n2"> de Pinho</span></a><nav aria-label="Principal"><a href="../index.html#projetos">Projetos</a><a href="../index.html#carreira">Carreira</a><a href="#contato">Contato</a></nav></header>
+<main><article class="caso"><p class="volta"><a href="../index.html#projetos">Projetos</a> / Retenção de clientes</p><h1>Reativar quem sumiu ou fazer o cliente novo voltar?</h1><div class="corpo"><div class="texto"><p>Fazer o cliente novo voltar. Oito em cada dez não compram no mês seguinte, enquanto a lista de bons clientes que sumiram é curta: 74 pessoas, 1,9% do valor total.</p><figure class="graf"><div class="rolo"><table class="coorte"><thead><tr><th>Primeira compra</th><th>Clientes</th><th>1 mês depois</th><th>2 meses</th><th>3 meses</th><th>6 meses</th></tr></thead><tbody><tr><th>jan/11</th><td>416</td><td style="background:rgb(29 78 137/25%)">21,9%</td><td style="background:rgb(29 78 137/35%)">26,7%</td><td style="background:rgb(29 78 137/27%)">22,8%</td><td style="background:rgb(29 78 137/31%)">24,8%</td></tr><tr><th>fev</th><td>380</td><td style="background:rgb(29 78 137/18%)">18,7%</td><td style="background:rgb(29 78 137/18%)">18,7%</td><td style="background:rgb(29 78 137/39%)">28,7%</td><td style="background:rgb(29 78 137/33%)">25,5%</td></tr><tr><th>mar</th><td>452</td><td style="background:rgb(29 78 137/10%)">14,8%</td><td style="background:rgb(29 78 137/32%)">25,2%</td><td style="background:rgb(29 78 137/21%)">19,9%</td><td style="background:rgb(29 78 137/35%)">26,8%</td></tr><tr><th>abr</th><td>300</td><td style="background:rgb(29 78 137/23%)">21,0%</td><td style="background:rgb(29 78 137/22%)">20,3%</td><td style="background:rgb(29 78 137/23%)">21,0%</td><td style="background:rgb(29 78 137/25%)">21,7%</td></tr><tr><th>mai</th><td>284</td><td style="background:rgb(29 78 137/19%)">19,0%</td><td style="background:rgb(29 78 137/15%)">17,3%</td><td style="background:rgb(29 78 137/15%)">17,3%</td><td style="background:rgb(29 78 137/34%)">26,4%</td></tr><tr><th>jun</th><td>242</td><td style="background:rgb(29 78 137/16%)">17,4%</td><td style="background:rgb(29 78 137/12%)">15,7%</td><td style="background:rgb(29 78 137/34%)">26,4%</td><td></td></tr><tr><th>jul</th><td>187</td><td style="background:rgb(29 78 137/16%)">17,6%</td><td style="background:rgb(29 78 137/22%)">20,3%</td><td style="background:rgb(29 78 137/26%)">22,5%</td><td></td></tr><tr><th>ago</th><td>169</td><td style="background:rgb(29 78 137/21%)">20,1%</td><td style="background:rgb(29 78 137/30%)">24,3%</td><td style="background:rgb(29 78 137/30%)">24,3%</td><td></td></tr><tr><th>set</th><td>299</td><td style="background:rgb(29 78 137/28%)">23,4%</td><td style="background:rgb(29 78 137/42%)">30,1%</td><td></td><td></td></tr><tr><th>out</th><td>357</td><td style="background:rgb(29 78 137/28%)">23,5%</td><td></td><td></td><td></td></tr></tbody></table></div><figcaption>Clientes novos que compraram de novo. Mês que ainda não tinha acontecido fica vazio.</figcaption></figure><h2>Quem conta como sumido</h2><p>Sessenta dias sem comprar é normal para um cliente e alarme para outro. Por isso a consulta compara cada um com o próprio ritmo: entra na lista quem passou de três vezes o seu intervalo típico.</p><pre tabindex="0"><code>WITH intervalos AS (
+  SELECT cliente_id, data_compra,
+    DATEDIFF(day, LAG(data_compra) OVER (
+      PARTITION BY cliente_id ORDER BY data_compra),
+      data_compra) AS dias
+  FROM visitas
+),
+mediana AS (
+  SELECT cliente_id, data_compra,
+    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY dias)
+      OVER (PARTITION BY cliente_id) AS intervalo_tipico
+  FROM intervalos
+)
+SELECT cliente_id,
+  MAX(intervalo_tipico)                       AS intervalo_tipico,
+  DATEDIFF(day, MAX(data_compra), &#x27;20111210&#x27;) AS dias_sem_comprar
+FROM mediana
+GROUP BY cliente_id
+HAVING COUNT(*) &gt;= 4;</code></pre><h2>O cuidado que mudou o ranking</h2><p>O valor precisa descontar cancelamentos. Um cliente com £ 168 mil em compras ficou com £ 3 depois deles e, sem o desconto, apareceria entre os cinco maiores.</p><h2>O que eu faria</h2><p>Colocaria o esforço na segunda compra. Dos sumidos, ligaria só para os 16 primeiros, que somam metade do valor da lista.</p></div><aside class="ficha" aria-label="Resumo"><dl class="num"><div><dt>19,7%</dt><dd>dos clientes novos voltam no mês seguinte</dd></div><div><dt>60%</dt><dd>do valor vem de 10% dos clientes</dd></div><div><dt>74</dt><dd>bons clientes fugiram do próprio ritmo</dd></div><div><dt>1,9%</dt><dd>do valor total está nesses 74</dd></div></dl><dl class="dados"><div><dt>Ferramenta</dt><dd>SQL</dd></div><div><dt>Dados</dt><dd>18.402 compras de uma loja online britânica (UCI)</dd></div><div><dt>Período</dt><dd>Dezembro de 2010 a dezembro de 2011</dd></div><div><dt>Técnicas</dt><dd>SQL Server (T-SQL), coorte, LAG, mediana</dd></div></dl><a class="bt cheio" href="https://github.com/bosenbeckerdepinhoalex-ux/portfolio/tree/main/sql-clientes">Ver as consultas no GitHub</a></aside></div></article><nav class="passa" aria-label="Outros projetos"><a href="focus.html"><span>Anterior</span>O mercado acerta a inflação?</a><a class="prox" href="alerta.html"><span>Próximo</span>Como saber que o cenário mudou sem abrir o painel todo dia?</a></nav></main>
+<footer class="fim" id="contato"><div><h2>Vamos conversar</h2><p>alexbdepinho@hotmail.com</p></div><div class="botoes"><a class="bt cheio" href="https://www.linkedin.com/in/alexbosenbeckerdepinho">LinkedIn</a><a class="bt" href="mailto:alexbdepinho@hotmail.com">Enviar e-mail</a></div></footer>
+</body>
+</html>
