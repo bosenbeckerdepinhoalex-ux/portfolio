@@ -1,7 +1,8 @@
--- Granularidade: uma linha = um pedido entregue.
+﻿-- Granularidade: uma linha = um pedido entregue.
 -- "Atrasou" compara DATAS, porque o prazo prometido vem sempre à meia-noite.
 -- Comparar com a hora contaria como atraso quem recebeu no próprio dia do prazo.
-CREATE OR REPLACE VIEW olist.vw_entregas AS
+-- atrasou e postou_tarde valem 1 ou 0: o SQL Server não tem tipo booleano, e assim SUM() já conta os casos.
+CREATE OR ALTER VIEW olist.vw_entregas AS
 WITH prazo_postagem AS (
     -- Um pedido pode ter vários itens. Agregar ANTES do JOIN evita duplicar pedidos.
     SELECT
@@ -26,10 +27,11 @@ SELECT
     i.seller_id,
     i.valor_itens,
     i.valor_frete,
-    p.order_delivered_customer_date::date
-        > p.order_estimated_delivery_date::date  AS atrasou,
-    p.order_delivered_carrier_date
-        > i.limite_postagem                      AS postou_tarde
+    CASE WHEN CAST(p.order_delivered_customer_date AS date)
+            > CAST(p.order_estimated_delivery_date AS date)
+         THEN 1 ELSE 0 END                       AS atrasou,
+    CASE WHEN p.order_delivered_carrier_date > i.limite_postagem
+         THEN 1 ELSE 0 END                       AS postou_tarde
 FROM olist.pedidos p
 JOIN olist.clientes c   ON c.customer_id = p.customer_id
 JOIN prazo_postagem i   ON i.order_id    = p.order_id
