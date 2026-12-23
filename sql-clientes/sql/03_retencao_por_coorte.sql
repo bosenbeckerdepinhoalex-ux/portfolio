@@ -1,7 +1,7 @@
--- Pergunta: de cada 100 clientes novos, quantos voltam a comprar nos meses seguintes?
+﻿-- Pergunta: de cada 100 clientes novos, quantos voltam a comprar nos meses seguintes?
 -- Granularidade: uma linha = mês da primeira compra (coorte).
 WITH primeira AS (
-    SELECT cliente_id, DATE_TRUNC('month', MIN(data_compra))::date AS coorte
+    SELECT cliente_id, DATEFROMPARTS(YEAR(MIN(data_compra)), MONTH(MIN(data_compra)), 1) AS coorte
     FROM varejo.compras
     GROUP BY cliente_id
 ),
@@ -10,30 +10,30 @@ atividade AS (
     SELECT DISTINCT
         c.cliente_id,
         p.coorte,
-        (EXTRACT(YEAR  FROM c.data_compra) - EXTRACT(YEAR  FROM p.coorte)) * 12
-      + (EXTRACT(MONTH FROM c.data_compra) - EXTRACT(MONTH FROM p.coorte)) AS meses_depois
+        DATEDIFF(month, p.coorte, c.data_compra) AS meses_depois   -- conta viradas de mês
     FROM varejo.compras c
     JOIN primeira p ON p.cliente_id = c.cliente_id
-    WHERE c.data_compra < '2011-12-01'       -- dezembro/2011 só tem 9 dias
+    WHERE c.data_compra < '20111201'         -- dezembro/2011 só tem 9 dias
 ),
 contagem AS (
     SELECT
         coorte,
-        COUNT(*) FILTER (WHERE meses_depois = 0) AS clientes,
-        COUNT(*) FILTER (WHERE meses_depois = 1) AS m1,
-        COUNT(*) FILTER (WHERE meses_depois = 2) AS m2,
-        COUNT(*) FILTER (WHERE meses_depois = 3) AS m3,
-        COUNT(*) FILTER (WHERE meses_depois = 6) AS m6
+        SUM(CASE WHEN meses_depois = 0 THEN 1 ELSE 0 END) AS clientes,
+        SUM(CASE WHEN meses_depois = 1 THEN 1 ELSE 0 END) AS m1,
+        SUM(CASE WHEN meses_depois = 2 THEN 1 ELSE 0 END) AS m2,
+        SUM(CASE WHEN meses_depois = 3 THEN 1 ELSE 0 END) AS m3,
+        SUM(CASE WHEN meses_depois = 6 THEN 1 ELSE 0 END) AS m6,
+        DATEDIFF(month, coorte, '20111201')               AS meses_completos  -- inclui o da 1ª compra
     FROM atividade
     GROUP BY coorte
 )
 SELECT
-    TO_CHAR(coorte, 'YYYY-MM')  AS coorte,
+    CONVERT(char(7), coorte, 23)  AS mes_da_primeira_compra,
     clientes,
     -- Mês que ainda não aconteceu fica vazio. Mostrar 0% diria que ninguém voltou.
-    CASE WHEN coorte + INTERVAL '1 month'  < DATE '2011-12-01' THEN ROUND(100.0 * m1 / clientes, 1) END AS mes_1,
-    CASE WHEN coorte + INTERVAL '2 months' < DATE '2011-12-01' THEN ROUND(100.0 * m2 / clientes, 1) END AS mes_2,
-    CASE WHEN coorte + INTERVAL '3 months' < DATE '2011-12-01' THEN ROUND(100.0 * m3 / clientes, 1) END AS mes_3,
-    CASE WHEN coorte + INTERVAL '6 months' < DATE '2011-12-01' THEN ROUND(100.0 * m6 / clientes, 1) END AS mes_6
+    CASE WHEN meses_completos > 1 THEN CAST(100.0 * m1 / clientes AS decimal(5,1)) END AS mes_1,
+    CASE WHEN meses_completos > 2 THEN CAST(100.0 * m2 / clientes AS decimal(5,1)) END AS mes_2,
+    CASE WHEN meses_completos > 3 THEN CAST(100.0 * m3 / clientes AS decimal(5,1)) END AS mes_3,
+    CASE WHEN meses_completos > 6 THEN CAST(100.0 * m6 / clientes AS decimal(5,1)) END AS mes_6
 FROM contagem
 ORDER BY coorte;
