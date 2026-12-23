@@ -1,6 +1,6 @@
 # Reativar quem sumiu ou fazer o cliente novo voltar?
 
-Análise em SQL (PostgreSQL) de 18.402 compras de 4.334 clientes de uma loja online britânica, de dezembro de 2010 a dezembro de 2011.
+Análise em SQL Server (T-SQL) de 18.402 compras de 4.334 clientes de uma loja online britânica, de dezembro de 2010 a dezembro de 2011.
 
 ## Resposta curta
 
@@ -18,7 +18,7 @@ Análise em SQL (PostgreSQL) de 18.402 compras de 4.334 clientes de uma loja onl
 
 | Arquivo | Pergunta | Recursos de SQL |
 |---|---|---|
-| `01_carga_e_limpeza.sql` | O que é uma compra válida? | regex, views, FILTER |
+| `01_carga_e_limpeza.sql` | O que é uma compra válida? | LIKE com padrão, views, CASE |
 | `02_checagens.sql` | Os filtros mudam o ranking? | HAVING, bruto x líquido |
 | `03_retencao_por_coorte.sql` | Quantos voltam? | coorte, CASE para mês que não aconteceu |
 | `04_concentracao.sql` | De quantos clientes a receita depende? | NTILE, janela sobre agregação |
@@ -38,9 +38,16 @@ Análise em SQL (PostgreSQL) de 18.402 compras de 4.334 clientes de uma loja onl
 
 ## Como rodar
 
-Dados: [Online Retail, UCI](https://archive.ics.uci.edu/dataset/352/online+retail) (Chen, 2015, CC BY 4.0). Salve o arquivo como `dados/online_retail.csv` e rode:
+Precisa de SQL Server 2017 ou mais novo (a edição Developer é gratuita) e do SSMS.
 
-```bash
-createdb varejo
-for f in sql/*.sql; do psql -d varejo -v ON_ERROR_STOP=1 -f "$f"; done
-```
+1. Baixe a planilha em [Online Retail, UCI](https://archive.ics.uci.edu/dataset/352/online+retail) (Chen, 2015, CC BY 4.0).
+2. Converta para CSV com vírgula e data no formato `aaaa-mm-dd`. Em Python (pandas e openpyxl):
+
+   ```python
+   import pandas as pd
+   df = pd.read_excel("Online Retail.xlsx", dtype={"InvoiceNo": str, "StockCode": str})
+   df["CustomerID"] = df["CustomerID"].astype("Int64")
+   df.to_csv(r"C:\dados\varejo\online_retail.csv", index=False, lineterminator="\n")
+   ```
+
+3. No SSMS, crie o banco com `CREATE DATABASE Varejo;`, selecione-o e execute os arquivos da pasta `sql/` em ordem, de 01 a 05.
