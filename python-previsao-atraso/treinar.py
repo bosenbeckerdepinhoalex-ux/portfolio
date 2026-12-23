@@ -135,14 +135,14 @@ def graficos(res, notas, modelo, x, y) -> None:
     fig, (e, r) = plt.subplots(1, 2, figsize=(13, 5))
 
     eixo = np.arange(1, len(y) + 1) / len(y) * 100
-    cores = {"Regressão logística": "#2438c9", "Gradient boosting": "#8f9ad9", "Regra simples (taxa da UF)": "#9aa0b5"}
+    cores = {"Regressão logística": "#1d4e89", "Gradient boosting": "#8fabc9", "Regra simples (taxa da UF)": "#9aa39f"}
     for nome, p in notas.items():
         ganho = y[np.argsort(-p, kind="stable")].cumsum() / y.sum() * 100
         e.plot(eixo, ganho, color=cores[nome], lw=2.6 if nome == "Regressão logística" else 1.6, label=nome)
-    e.plot([0, 100], [0, 100], "--", color="#c4c8d8", lw=1, label="Sorteio")
+    e.plot([0, 100], [0, 100], "--", color="#c3cbc7", lw=1, label="Sorteio")
     v = res.set_index("modelo").atrasos_no_top10_pct["Regressão logística"]
-    e.plot(10, v, "o", color="#c8234a")
-    e.annotate(f"10% dos pedidos\n{v:.0f}% dos atrasos".replace(".", ","), (10, v), (13, v - 14), color="#c8234a", weight="bold",
+    e.plot(10, v, "o", color="#b8322a")
+    e.annotate(f"10% dos pedidos\n{v:.0f}% dos atrasos".replace(".", ","), (10, v), (13, v - 14), color="#b8322a", weight="bold",
                bbox=dict(fc="white", ec="none", pad=1))
     e.set(xlabel="% dos pedidos avisados, do maior risco ao menor", ylabel="% dos atrasos encontrados", xlim=(0, 100), ylim=(0, 101))
     e.set_title("Quantos atrasos o modelo encontra", loc="left", weight="bold")
@@ -157,7 +157,7 @@ def graficos(res, notas, modelo, x, y) -> None:
              "dia_semana": "Dia da semana"}
     s = pd.Series(imp.importances_mean, index=[nomes[c] for c in x.columns]).nlargest(7)[::-1]
     print(s[::-1].round(4).to_string())
-    r.barh(s.index, s, color="#2438c9")
+    r.barh(s.index, s, color="#1d4e89")
     r.set_title("O que mais pesa na previsão", loc="left", weight="bold")
     r.set_xlabel("Perda de ROC AUC ao embaralhar a informação")
     fig.tight_layout(w_pad=4)
