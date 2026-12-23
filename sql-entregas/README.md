@@ -1,6 +1,6 @@
 # Entregas atrasadas: vendedor ou transporte?
 
-Análise em SQL (PostgreSQL) de 96.469 pedidos entregues da Olist, marketplace brasileiro, de 2016 a 2018.
+Análise em SQL Server (T-SQL) de 96.469 pedidos entregues da Olist, marketplace brasileiro, de 2016 a 2018.
 
 ## Resposta curta
 
@@ -23,7 +23,7 @@ Análise em SQL (PostgreSQL) de 96.469 pedidos entregues da Olist, marketplace b
 |---|---|---|
 | `01_criar_tabelas.sql` | Carga dos dados | chaves, tipos, índices |
 | `02_base_entregas.sql` | O que conta como atraso? | CTE, agregação antes do JOIN, view |
-| `03_checagens.sql` | Dá para confiar na base? | HAVING, FILTER, NULLIF |
+| `03_checagens.sql` | Dá para confiar na base? | HAVING, CASE, CROSS APPLY |
 | `04_vendedor_ou_transporte.sql` | Onde nasce o atraso? | CASE, janela sobre agregação |
 | `05_evolucao_mensal.sql` | É constante ou vem em picos? | LAG, média móvel ponderada |
 | `06_onde_atrasa.sql` | Quais estados pesam mais? | CROSS JOIN, participação no total |
@@ -39,11 +39,8 @@ Análise em SQL (PostgreSQL) de 96.469 pedidos entregues da Olist, marketplace b
 
 ## Como rodar
 
-Precisa de PostgreSQL 14 ou mais novo. Os dados são da [Olist](https://github.com/olist/work-at-olist-data) (licença MIT) e não estão neste repositório.
+Precisa de SQL Server 2017 ou mais novo (a edição Developer é gratuita) e do SSMS. Os dados são da [Olist](https://github.com/olist/work-at-olist-data) (licença MIT) e não estão neste repositório.
 
-```bash
-git clone --depth 1 https://github.com/olist/work-at-olist-data.git
-mv work-at-olist-data/datasets dados
-createdb olist
-for f in sql/*.sql; do psql -d olist -v ON_ERROR_STOP=1 -f "$f"; done
-```
+1. Na página da Olist, use Code > Download ZIP e copie os arquivos `.csv` da pasta `datasets` para `C:\dados\olist\`.
+2. No SSMS, crie o banco com `CREATE DATABASE Olist;` e selecione-o na lista de bancos.
+3. Abra e execute os arquivos da pasta `sql/` em ordem, de 01 a 08.
